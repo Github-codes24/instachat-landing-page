@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
 import TrustedBy from './components/TrustedBy'
@@ -11,23 +12,41 @@ import Testimonials from './components/Testimonials'
 import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
+import EnquiryModal from './components/EnquiryModal'
 
 export default function App() {
+  const [enquiryModalOpen, setEnquiryModalOpen] = useState(false)
+  const [selectedPlan, setSelectedPlan] = useState('')
+
+  const handleOpenEnquiry = (planName = '') => {
+    setSelectedPlan(typeof planName === 'string' ? planName : '')
+    setEnquiryModalOpen(true)
+  }
+
+  const handleCloseEnquiry = () => {
+    setEnquiryModalOpen(false)
+  }
+
   return (
     <div className="min-h-screen bg-dark-900 text-white overflow-x-hidden">
-      <Navbar />
-      <Hero />
+      <Navbar onOpenEnquiry={handleOpenEnquiry} />
+      <Hero onOpenEnquiry={handleOpenEnquiry} />
       <TrustedBy />
       <Features />
       <HowItWorks />
       <ChatbotSection />
       <BulkCampaigns />
       <Integrations />
-      <Pricing />
+      <Pricing onOpenEnquiry={handleOpenEnquiry} />
       <Testimonials />
       <FAQ />
-      <CTA />
+      <CTA onOpenEnquiry={handleOpenEnquiry} />
       <Footer />
+      <EnquiryModal
+        isOpen={enquiryModalOpen}
+        onClose={handleCloseEnquiry}
+        initialPlan={selectedPlan}
+      />
     </div>
   )
 }

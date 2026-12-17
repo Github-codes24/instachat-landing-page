@@ -13,7 +13,7 @@ const badges = [
   { icon: Users, text: 'No Coding Required' },
 ]
 
-export default function Hero() {
+export default function Hero({ onOpenEnquiry }) {
   return (
     <section className="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden mesh-bg">
       {/* Grid pattern background */}
@@ -59,10 +59,14 @@ export default function Hero() {
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-12">
-              <a href="#" className="btn-primary text-base py-3.5 px-8 inline-flex items-center justify-center gap-2">
-                Start for Free
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry?.()}
+                className="btn-primary text-base py-3.5 px-8 inline-flex items-center justify-center gap-2"
+              >
+                Enquire Now
                 <ArrowRight className="w-5 h-5" />
-              </a>
+              </button>
               <a href="#" className="btn-secondary text-base py-3.5 px-8 inline-flex items-center justify-center gap-2">
                 <Play className="w-5 h-5" />
                 Watch Demo

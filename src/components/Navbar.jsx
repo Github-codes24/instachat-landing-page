@@ -17,7 +17,7 @@ const navLinks = [
   { label: 'Blog', href: '#' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ onOpenEnquiry }) {
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openDropdown, setOpenDropdown] = useState(null)
@@ -93,9 +93,13 @@ export default function Navbar() {
             <a href="#" className="text-sm text-gray-300 hover:text-white font-medium transition-colors px-3 py-2">
               Log In
             </a>
-            <a href="#" className="btn-primary text-sm py-2.5 px-5">
-              Get Started Free
-            </a>
+            <button
+              type="button"
+              onClick={() => onOpenEnquiry?.()}
+              className="btn-primary text-sm py-2.5 px-5"
+            >
+              Enquire Now
+            </button>
           </div>
 
           {/* Mobile Toggle */}
@@ -152,7 +156,16 @@ export default function Navbar() {
             ))}
             <div className="pt-4 border-t border-white/5 flex flex-col gap-3">
               <a href="#" className="text-center text-sm text-gray-300 hover:text-white font-medium py-2">Log In</a>
-              <a href="#" className="btn-primary text-sm text-center py-3">Get Started Free</a>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false)
+                  onOpenEnquiry?.()
+                }}
+                className="btn-primary text-sm text-center py-3 w-full"
+              >
+                Enquire Now
+              </button>
             </div>
           </div>
         </div>

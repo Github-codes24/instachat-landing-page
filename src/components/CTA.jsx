@@ -7,7 +7,7 @@ const perks = [
   { emoji: '🔒', text: 'Cancel Anytime' },
 ]
 
-export default function CTA() {
+export default function CTA({ onOpenEnquiry }) {
   return (
     <section className="py-24 relative overflow-hidden">
       {/* BG */}
@@ -37,14 +37,22 @@ export default function CTA() {
 
         {/* CTA Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
-          <a href="#" className="btn-primary text-base py-4 px-10 inline-flex items-center justify-center gap-2 shadow-green-glow">
-            Get Started Free
+          <button
+            type="button"
+            onClick={() => onOpenEnquiry?.()}
+            className="btn-primary text-base py-4 px-10 inline-flex items-center justify-center gap-2 shadow-green-glow"
+          >
+            Enquire Now
             <ArrowRight className="w-5 h-5" />
-          </a>
-          <a href="#" className="btn-white text-base py-4 px-10 inline-flex items-center justify-center gap-2">
+          </button>
+          <button
+            type="button"
+            onClick={() => onOpenEnquiry?.()}
+            className="btn-white text-base py-4 px-10 inline-flex items-center justify-center gap-2"
+          >
             <MessageCircle className="w-5 h-5 text-green-600" />
             Talk to Sales
-          </a>
+          </button>
         </div>
 
         {/* Perks */}

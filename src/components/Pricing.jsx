@@ -72,7 +72,7 @@ const plans = [
   },
 ]
 
-export default function Pricing() {
+export default function Pricing({ onOpenEnquiry }) {
   const [isYearly, setIsYearly] = useState(false)
 
   return (
@@ -158,9 +158,13 @@ export default function Pricing() {
                 )}
               </div>
 
-              <a href="#" className={`${plan.btnClass} w-full text-sm text-center block py-3 mb-7`}>
-                {plan.monthlyPrice ? 'Start Free Trial' : 'Contact Sales'}
-              </a>
+              <button
+                type="button"
+                onClick={() => onOpenEnquiry?.(plan.name)}
+                className={`${plan.btnClass} w-full text-sm text-center block py-3 mb-7`}
+              >
+                Enquire Now
+              </button>
 
               <div className="space-y-3">
                 {plan.features.map((f, j) => (
