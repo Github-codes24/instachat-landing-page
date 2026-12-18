@@ -14,9 +14,9 @@ import {
   Layers,
   BarChart3,
   Sparkles,
-  Info,
   ChevronDown,
 } from 'lucide-react'
+import { submitWebsiteEnquiry } from '../services/enquiryService'
 
 const INDUSTRY_OPTIONS = [
   'E-Commerce & Retail',
@@ -64,48 +64,11 @@ const createInitialFormState = (preferredPlan = '') => ({
 })
 
 /**
- * ============================================================================
- * FUTURE BACKEND INTEGRATION POINT (Frontend-Only Placeholder)
- * ============================================================================
- * Keep this integration boundary separate from UI rendering so a backend
- * developer can wire up the real API endpoint without touching form layout.
- *
- * Expected payload structure:
- * {
- *   fullName: string,
- *   businessName: string,
- *   email: string,
- *   mobileNumber: string,
- *   whatsappNumber: string,
- *   industry: string,
- *   interestedIn: string,
- *   monthlyMessageVolume: string,
- *   preferredPlan: string,
- *   additionalRequirements: string,
- *   leadSource: "Website"
- * }
- *
- * Future workflow:
- * Website Enquiry Form -> Backend API -> Unique Lead ID Generation ->
- * Database -> Admin Notification -> Admin Lead & Enquiry Management ->
- * Sales Assignment -> Follow-up -> Vendor Conversion
- *
- * Example future implementation:
- *   const response = await fetch('/api/enquiries', {
- *     method: 'POST',
- *     headers: { 'Content-Type': 'application/json' },
- *     body: JSON.stringify(payload),
- *   })
- *   if (!response.ok) throw new Error('Unable to submit enquiry')
- *   return await response.json()
- * ============================================================================
+ * Submits website enquiry data to the configured backend API and returns the
+ * persisted lead record along with the backend-generated Lead ID.
  */
-async function submitEnquiryPlaceholder(payload) {
-  await new Promise((resolve) => setTimeout(resolve, 650))
-  return {
-    mode: 'frontend-placeholder',
-    payload,
-  }
+async function submitEnquiryToBackend(payload) {
+  return submitWebsiteEnquiry(payload)
 }
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/
@@ -174,8 +137,12 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
   const [errors, setErrors] = useState({})
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [submittedPayload, setSubmittedPayload] = useState(null)
+  const [submittedLeadId, setSubmittedLeadId] = useState('')
+  const [submittedMessage, setSubmittedMessage] = useState('')
   const [submitError, setSubmitError] = useState('')
   const firstInputRef = useRef(null)
+  const submitLockRef = useRef(false)
+  const lastSubmittedSignatureRef = useRef('')
 
   useEffect(() => {
     if (isOpen) {
@@ -183,7 +150,11 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
       setErrors({})
       setIsSubmitting(false)
       setSubmittedPayload(null)
+      setSubmittedLeadId('')
+      setSubmittedMessage('')
       setSubmitError('')
+      submitLockRef.current = false
+      lastSubmittedSignatureRef.current = ''
 
       const previousOverflow = document.body.style.overflow
       document.body.style.overflow = 'hidden'
@@ -229,7 +200,7 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
-    if (isSubmitting) return
+    if (isSubmitting || submitLockRef.current) return
 
     const validationErrors = validateEnquiryForm(formData)
     if (Object.keys(validationErrors).length > 0) {
@@ -237,16 +208,34 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
       return
     }
 
+    const payload = buildEnquiryPayload(formData)
+    const submissionSignature = JSON.stringify({
+      email: payload.email.toLowerCase(),
+      mobileNumber: payload.mobileNumber,
+      businessName: payload.businessName.toLowerCase(),
+    })
+
+    if (lastSubmittedSignatureRef.current === submissionSignature) {
+      setSubmitError('This enquiry has already been submitted.')
+      return
+    }
+
+    submitLockRef.current = true
     setIsSubmitting(true)
     setSubmitError('')
 
     try {
-      const payload = buildEnquiryPayload(formData)
-      const result = await submitEnquiryPlaceholder(payload)
-      setSubmittedPayload(result.payload)
-    } catch {
-      setSubmitError('Something went wrong while preparing your enquiry. Please try again.')
+      const result = await submitEnquiryToBackend(payload)
+      lastSubmittedSignatureRef.current = submissionSignature
+      setSubmittedLeadId(result.leadId || '')
+      setSubmittedMessage(result.message || 'Your enquiry has been submitted successfully.')
+      setSubmittedPayload(payload)
+    } catch (err) {
+      setSubmitError(
+        err?.message || 'Unable to submit your enquiry right now. Please try again.'
+      )
     } finally {
+      submitLockRef.current = false
       setIsSubmitting(false)
     }
   }
@@ -255,7 +244,10 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
     setFormData(createInitialFormState(initialPlan))
     setErrors({})
     setSubmittedPayload(null)
+    setSubmittedLeadId('')
+    setSubmittedMessage('')
     setSubmitError('')
+    lastSubmittedSignatureRef.current = ''
   }
 
   const handleBackdropClick = (event) => {
@@ -290,11 +282,11 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
               InstaChat Business Enquiry
             </div>
             <h2 id="enquiry-modal-title" className="text-xl sm:text-2xl font-bold text-white">
-              {submittedPayload ? 'Enquiry Prepared (Frontend Preview)' : 'Enquire About InstaChat'}
+              {submittedPayload ? 'Enquiry Submitted Successfully' : 'Enquire About InstaChat'}
             </h2>
             <p className="text-xs sm:text-sm text-gray-400 mt-1">
               {submittedPayload
-                ? 'Your details passed frontend validation and are ready for future backend API integration.'
+                ? submittedMessage || 'Your enquiry has been registered and our team will contact you shortly.'
                 : 'Tell us about your business requirements and our team will help you get started.'}
             </p>
           </div>
@@ -319,27 +311,23 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
                 </div>
                 <div>
                   <h3 className="text-white font-semibold text-base sm:text-lg">
-                    Enquiry Form Validated Successfully
+                    Thank you! Your enquiry has been received.
                   </h3>
                   <p className="text-gray-300 text-sm mt-1 leading-relaxed">
-                    This website currently runs in frontend-only mode. Backend API submission, database
-                    storage, and official Lead ID confirmation will become available after backend integration.
+                    {submittedMessage || 'Our team has received your enquiry and will reach out to you soon.'}
                   </p>
+                  {submittedLeadId && (
+                    <p className="text-xs text-green-400 font-semibold mt-2">
+                      Reference Lead ID: {submittedLeadId}
+                    </p>
+                  )}
                 </div>
-              </div>
-
-              <div className="bg-dark-900/60 border border-white/10 rounded-xl p-4 flex items-start gap-3">
-                <Info className="w-4 h-4 text-blue-400 flex-shrink-0 mt-0.5" />
-                <p className="text-xs text-gray-400 leading-relaxed">
-                  No enquiry has been saved to a database or registered in an Admin Panel yet, and no
-                  placeholder Lead ID has been generated.
-                </p>
               </div>
 
               {/* Submitted summary */}
               <div className="bg-dark-700/50 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
                 <div className="text-xs font-semibold uppercase tracking-wider text-gray-400">
-                  Prepared Enquiry Summary
+                  Submitted Enquiry Summary
                 </div>
                 <div className="grid sm:grid-cols-2 gap-3 text-sm">
                   <div>
