@@ -20,14 +20,20 @@ import { submitWebsiteEnquiry } from '../services/enquiryService'
 
 const INDUSTRY_OPTIONS = [
   'E-Commerce & Retail',
+  'Retail & E-commerce',
   'Healthcare & Clinics',
+  'Healthcare',
   'Real Estate',
   'Education & EdTech',
+  'Education',
   'Finance & Insurance',
   'Travel & Hospitality',
   'SaaS & Technology',
+  'Technology',
   'Marketing Agency',
   'Logistics & Supply Chain',
+  'Automotive',
+  'Food & Beverage',
   'Other',
 ]
 
@@ -42,27 +48,18 @@ const INTERESTED_IN_OPTIONS = [
 
 const VOLUME_OPTIONS = [
   'Up to 5,000 messages / month',
-  '5,000 – 25,000 messages / month',
-  '25,000 – 100,000 messages / month',
-  '100,000 – 500,000 messages / month',
+  '5,000 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ 25,000 messages / month',
+  '25,000 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ 100,000 messages / month',
+  '100,000 ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Å“ 500,000 messages / month',
   '500,000+ messages / month',
 ]
 
 const PLAN_OPTIONS = ['Starter', 'Growth', 'Enterprise']
 
-const createInitialFormState = (preferredPlan = '') => ({
-  fullName: '',
-  businessName: '',
-  email: '',
-  mobileNumber: '',
-  whatsappNumber: '',
-  industry: '',
-  interestedIn: '',
-  monthlyMessageVolume: '',
-  preferredPlan,
-  additionalRequirements: '',
+const createInitialFormState = () => ({
+  businessName: '', industry: '', website: '', address: '', businessEmail: '', businessMobileNumber: '', city: '', state: '', country: '',
+  firstName: '', lastName: '', email: '', mobileNumber: '', contactPersonName: '', contactEmail: '', whatsappNumber: '',
 })
-
 /**
  * Submits website enquiry data to the configured backend API and returns the
  * persisted lead record along with the backend-generated Lead ID.
@@ -86,52 +83,31 @@ function isValidPhone(value) {
 
 function validateEnquiryForm(data) {
   const errors = {}
-
-  if (!data.fullName.trim()) {
-    errors.fullName = 'Full name is required.'
-  } else if (data.fullName.trim().length < 2) {
-    errors.fullName = 'Please enter at least 2 characters.'
+  if (!data.businessName.trim()) errors.businessName = 'Vendor / Company Name is required.'
+  if (data.website.trim() && !/^https?:\/\/.+\..+/i.test(data.website.trim())) errors.website = 'Enter a valid website URL beginning with http:// or https://.'
+  if (!data.firstName.trim()) errors.firstName = 'First Name is required.'
+  if (!data.lastName.trim()) errors.lastName = 'Last Name is required.'
+  for (const field of ['email', 'businessEmail', 'contactEmail']) {
+    if (data[field].trim() && !EMAIL_REGEX.test(data[field].trim())) errors[field] = 'Please enter a valid email address.'
   }
-
-  if (!data.businessName.trim()) {
-    errors.businessName = 'Business or company name is required.'
+  if (!data.email.trim()) errors.email = 'Email is required.'
+  if (!data.mobileNumber.trim()) errors.mobileNumber = 'Mobile Number is required.'
+  else if (!isValidPhone(data.mobileNumber)) errors.mobileNumber = 'Please enter a valid 10 to 15 digit mobile number.'
+  for (const field of ['businessMobileNumber', 'whatsappNumber']) {
+    if (data[field].trim() && !isValidPhone(data[field])) errors[field] = 'Please enter a valid 10 to 15 digit mobile number.'
   }
-
-  if (!data.email.trim()) {
-    errors.email = 'Email address is required.'
-  } else if (!EMAIL_REGEX.test(data.email.trim())) {
-    errors.email = 'Please enter a valid email address (e.g. name@company.com).'
-  }
-
-  if (!data.mobileNumber.trim()) {
-    errors.mobileNumber = 'Mobile number is required.'
-  } else if (!isValidPhone(data.mobileNumber)) {
-    errors.mobileNumber = 'Please enter a valid 10 to 15 digit mobile number.'
-  }
-
-  if (data.whatsappNumber.trim() && !isValidPhone(data.whatsappNumber)) {
-    errors.whatsappNumber = 'Please enter a valid 10 to 15 digit WhatsApp number.'
-  }
-
   return errors
 }
 
 function buildEnquiryPayload(data) {
   return {
-    fullName: data.fullName.trim(),
-    businessName: data.businessName.trim(),
-    email: data.email.trim(),
-    mobileNumber: data.mobileNumber.trim(),
-    whatsappNumber: data.whatsappNumber.trim(),
-    industry: data.industry,
-    interestedIn: data.interestedIn,
-    monthlyMessageVolume: data.monthlyMessageVolume,
-    preferredPlan: data.preferredPlan,
-    additionalRequirements: data.additionalRequirements.trim(),
-    leadSource: 'Website',
+    fullName: `${data.firstName.trim()} ${data.lastName.trim()}`.trim(),
+    businessName: data.businessName.trim(), industry: data.industry.trim(), website: data.website.trim(), address: data.address.trim(),
+    businessEmail: data.businessEmail.trim(), businessMobileNumber: data.businessMobileNumber.trim(), city: data.city.trim(), state: data.state.trim(), country: data.country.trim(),
+    firstName: data.firstName.trim(), lastName: data.lastName.trim(), email: data.email.trim(), mobileNumber: data.mobileNumber.trim(),
+    contactPersonName: data.contactPersonName.trim(), contactEmail: data.contactEmail.trim(), whatsappNumber: data.whatsappNumber.trim(), leadSource: 'Website',
   }
 }
-
 export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
   const [formData, setFormData] = useState(() => createInitialFormState(initialPlan))
   const [errors, setErrors] = useState({})
@@ -410,308 +386,39 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
-              {submitError && (
-                <div className="bg-red-500/10 border border-red-500/30 rounded-xl p-3.5 flex items-center gap-2.5 text-sm text-red-300">
-                  <AlertCircle className="w-4 h-4 text-red-400 flex-shrink-0" />
-                  <span>{submitError}</span>
+              {submitError && <div role="alert" className="rounded-xl border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">{submitError}</div>}
+              <section>
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-green-400">Company Information</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    ['businessName', 'Vendor / Company Name', true], ['industry', 'Industry'], ['website', 'Website'], ['address', 'Business Address'],
+                    ['businessEmail', 'Business Email'], ['businessMobileNumber', 'Business Mobile Number'], ['city', 'City'], ['state', 'State'], ['country', 'Country'],
+                  ].map(([field, label, required]) => <div key={field}>
+                    <label htmlFor={`enquiry-${field}`} className="mb-1.5 block text-xs font-medium text-gray-300">{label}{required && <span className="text-green-400"> *</span>}</label>
+                    {field === 'industry' ? <select id={`enquiry-${field}`} value={formData[field]} onChange={handleFieldChange(field)} className={getInputClass(field)} disabled={isSubmitting}><option value="">Select Industry</option>{INDUSTRY_OPTIONS.map((industry) => <option key={industry} value={industry}>{industry}</option>)}</select> : <input ref={field === 'businessName' ? firstInputRef : undefined} id={`enquiry-${field}`} type={field.toLowerCase().includes('email') ? 'email' : 'text'} value={formData[field]} onChange={handleFieldChange(field)} placeholder={label} className={getInputClass(field)} disabled={isSubmitting} />}
+                    {errors[field] && <p className="mt-1 text-xs text-red-400">{errors[field]}</p>}
+                  </div>)}
                 </div>
-              )}
-
-              {/* Personal Information */}
-              <div>
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-green-400 mb-3.5">
-                  Personal Information
-                </h3>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {/* Full Name */}
-                  <div>
-                    <label htmlFor="enquiry-fullName" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Full Name <span className="text-green-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <User className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        ref={firstInputRef}
-                        id="enquiry-fullName"
-                        type="text"
-                        value={formData.fullName}
-                        onChange={handleFieldChange('fullName')}
-                        placeholder="e.g. Aarav Sharma"
-                        className={`${getInputClass('fullName')} pl-10`}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-                    {errors.fullName && (
-                      <p className="text-xs text-red-400 mt-1 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                        {errors.fullName}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Business / Company Name */}
-                  <div>
-                    <label htmlFor="enquiry-businessName" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Business / Company Name <span className="text-green-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <Building2 className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="enquiry-businessName"
-                        type="text"
-                        value={formData.businessName}
-                        onChange={handleFieldChange('businessName')}
-                        placeholder="e.g. Acme Commerce Pvt Ltd"
-                        className={`${getInputClass('businessName')} pl-10`}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-                    {errors.businessName && (
-                      <p className="text-xs text-red-400 mt-1 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                        {errors.businessName}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Email Address */}
-                  <div>
-                    <label htmlFor="enquiry-email" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Email Address <span className="text-green-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <Mail className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="enquiry-email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleFieldChange('email')}
-                        placeholder="you@company.com"
-                        className={`${getInputClass('email')} pl-10`}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-                    {errors.email && (
-                      <p className="text-xs text-red-400 mt-1 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* Mobile Number */}
-                  <div>
-                    <label htmlFor="enquiry-mobileNumber" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Mobile Number <span className="text-green-400">*</span>
-                    </label>
-                    <div className="relative">
-                      <Phone className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="enquiry-mobileNumber"
-                        type="tel"
-                        value={formData.mobileNumber}
-                        onChange={handleFieldChange('mobileNumber')}
-                        placeholder="+91 98765 43210"
-                        className={`${getInputClass('mobileNumber')} pl-10`}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-                    {errors.mobileNumber && (
-                      <p className="text-xs text-red-400 mt-1 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                        {errors.mobileNumber}
-                      </p>
-                    )}
-                  </div>
-
-                  {/* WhatsApp Number */}
-                  <div className="sm:col-span-2">
-                    <label htmlFor="enquiry-whatsappNumber" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      WhatsApp Number <span className="text-gray-500 font-normal">(optional)</span>
-                    </label>
-                    <div className="relative">
-                      <MessageSquare className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="enquiry-whatsappNumber"
-                        type="tel"
-                        value={formData.whatsappNumber}
-                        onChange={handleFieldChange('whatsappNumber')}
-                        placeholder="If different from your mobile number"
-                        className={`${getInputClass('whatsappNumber')} pl-10`}
-                        disabled={isSubmitting}
-                      />
-                    </div>
-                    {errors.whatsappNumber && (
-                      <p className="text-xs text-red-400 mt-1 flex items-center gap-1">
-                        <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
-                        {errors.whatsappNumber}
-                      </p>
-                    )}
-                  </div>
+              </section>
+              <section>
+                <h3 className="mb-3 text-xs font-semibold uppercase tracking-wider text-green-400">Contact Information</h3>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    ['firstName', 'First Name', true], ['lastName', 'Last Name', true], ['mobileNumber', 'Mobile Number', true], ['email', 'Email', true],
+                    ['contactPersonName', 'Contact Person Name'], ['contactEmail', 'Contact Email'], ['whatsappNumber', 'WhatsApp Number'],
+                  ].map(([field, label, required]) => <div key={field}>
+                    <label htmlFor={`enquiry-${field}`} className="mb-1.5 block text-xs font-medium text-gray-300">{label}{required && <span className="text-green-400"> *</span>}</label>
+                    <input id={`enquiry-${field}`} type={field.toLowerCase().includes('email') ? 'email' : 'text'} value={formData[field]} onChange={handleFieldChange(field)} placeholder={label} className={getInputClass(field)} disabled={isSubmitting} />
+                    {errors[field] && <p className="mt-1 text-xs text-red-400">{errors[field]}</p>}
+                  </div>)}
                 </div>
-              </div>
-
-              {/* Business Requirements */}
-              <div className="pt-2 border-t border-white/10">
-                <h3 className="text-xs font-semibold uppercase tracking-wider text-green-400 mb-3.5">
-                  Business Requirements
-                </h3>
-                <div className="grid sm:grid-cols-2 gap-4">
-                  {/* Industry / Business Type */}
-                  <div>
-                    <label htmlFor="enquiry-industry" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Industry / Business Type
-                    </label>
-                    <div className="relative">
-                      <Briefcase className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <select
-                        id="enquiry-industry"
-                        value={formData.industry}
-                        onChange={handleFieldChange('industry')}
-                        className={`${getInputClass('industry')} pl-10 pr-9 appearance-none cursor-pointer`}
-                        disabled={isSubmitting}
-                      >
-                        <option value="" className="bg-dark-800 text-gray-400">
-                          Select industry
-                        </option>
-                        {INDUSTRY_OPTIONS.map((option) => (
-                          <option key={option} value={option} className="bg-dark-800 text-white">
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Interested In */}
-                  <div>
-                    <label htmlFor="enquiry-interestedIn" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Interested In
-                    </label>
-                    <div className="relative">
-                      <Layers className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <select
-                        id="enquiry-interestedIn"
-                        value={formData.interestedIn}
-                        onChange={handleFieldChange('interestedIn')}
-                        className={`${getInputClass('interestedIn')} pl-10 pr-9 appearance-none cursor-pointer`}
-                        disabled={isSubmitting}
-                      >
-                        <option value="" className="bg-dark-800 text-gray-400">
-                          Select solution
-                        </option>
-                        {INTERESTED_IN_OPTIONS.map((option) => (
-                          <option key={option} value={option} className="bg-dark-800 text-white">
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Expected Monthly Message Volume */}
-                  <div>
-                    <label htmlFor="enquiry-volume" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Expected Monthly Message Volume
-                    </label>
-                    <div className="relative">
-                      <BarChart3 className="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <select
-                        id="enquiry-volume"
-                        value={formData.monthlyMessageVolume}
-                        onChange={handleFieldChange('monthlyMessageVolume')}
-                        className={`${getInputClass('monthlyMessageVolume')} pl-10 pr-9 appearance-none cursor-pointer`}
-                        disabled={isSubmitting}
-                      >
-                        <option value="" className="bg-dark-800 text-gray-400">
-                          Select expected volume
-                        </option>
-                        {VOLUME_OPTIONS.map((option) => (
-                          <option key={option} value={option} className="bg-dark-800 text-white">
-                            {option}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Preferred Plan */}
-                  <div>
-                    <label htmlFor="enquiry-preferredPlan" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Preferred Plan <span className="text-gray-500 font-normal">(optional)</span>
-                    </label>
-                    <div className="relative">
-                      <select
-                        id="enquiry-preferredPlan"
-                        value={formData.preferredPlan}
-                        onChange={handleFieldChange('preferredPlan')}
-                        className={`${getInputClass('preferredPlan')} pr-9 appearance-none cursor-pointer`}
-                        disabled={isSubmitting}
-                      >
-                        <option value="" className="bg-dark-800 text-gray-400">
-                          Not decided yet
-                        </option>
-                        {PLAN_OPTIONS.map((plan) => (
-                          <option key={plan} value={plan} className="bg-dark-800 text-white">
-                            {plan}
-                          </option>
-                        ))}
-                      </select>
-                      <ChevronDown className="w-4 h-4 text-gray-500 absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
-                    </div>
-                  </div>
-
-                  {/* Additional Requirements */}
-                  <div className="sm:col-span-2">
-                    <label htmlFor="enquiry-requirements" className="block text-xs font-medium text-gray-300 mb-1.5">
-                      Additional Requirements
-                    </label>
-                    <textarea
-                      id="enquiry-requirements"
-                      rows={3}
-                      value={formData.additionalRequirements}
-                      onChange={handleFieldChange('additionalRequirements')}
-                      placeholder="Share your use case, team size, CRM integrations, or timeline..."
-                      className={`${getInputClass('additionalRequirements')} resize-y`}
-                      disabled={isSubmitting}
-                    />
-                  </div>
-                </div>
-              </div>
-
-              {/* Submit Row */}
-              <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 border-t border-white/10">
-                <p className="text-xs text-gray-500 text-center sm:text-left">
-                  <span className="text-green-400">*</span> Required fields
-                </p>
-                <div className="flex flex-col-reverse sm:flex-row gap-3">
-                  <button
-                    type="button"
-                    onClick={onClose}
-                    disabled={isSubmitting}
-                    className="btn-secondary text-sm py-2.5 px-5 disabled:opacity-50"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    type="submit"
-                    disabled={isSubmitting}
-                    className="btn-primary text-sm py-2.5 px-6 inline-flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:scale-100"
-                  >
-                    {isSubmitting ? (
-                      <>
-                        <Loader2 className="w-4 h-4 animate-spin" />
-                        Submitting Enquiry...
-                      </>
-                    ) : (
-                      <>
-                        Submit Enquiry
-                        <Send className="w-4 h-4" />
-                      </>
-                    )}
+              </section>
+              <div className="flex flex-col-reverse justify-between gap-3 border-t border-white/10 pt-4 sm:flex-row sm:items-center">
+                <p className="text-center text-xs text-gray-500 sm:text-left"><span className="text-green-400">*</span> Required fields</p>
+                <div className="flex flex-col-reverse gap-3 sm:flex-row">
+                  <button type="button" onClick={onClose} disabled={isSubmitting} className="btn-secondary px-5 py-2.5 text-sm">Cancel</button>
+                  <button type="submit" disabled={isSubmitting} className="btn-primary inline-flex items-center justify-center gap-2 px-6 py-2.5 text-sm disabled:opacity-70">
+                    {isSubmitting ? <><Loader2 className="h-4 w-4 animate-spin" />Submitting Enquiry...</> : <>Submit Enquiry<Send className="h-4 w-4" /></>}
                   </button>
                 </div>
               </div>
