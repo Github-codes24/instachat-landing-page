@@ -8,7 +8,7 @@ const plans = [
     desc: 'Perfect for small businesses getting started',
     monthlyPrice: 999,
     yearlyPrice: 799,
-    color: 'border-white/10 hover:border-green-500/30',
+    color: 'border-white/10',
     btnClass: 'btn-secondary',
     badge: null,
     features: [
@@ -29,7 +29,7 @@ const plans = [
     desc: 'For growing businesses that need more power',
     monthlyPrice: 2499,
     yearlyPrice: 1999,
-    color: 'border-green-500/50 shadow-green-glow',
+    color: 'border-green-500/50',
     btnClass: 'btn-primary',
     badge: 'Most Popular',
     features: [
@@ -52,7 +52,7 @@ const plans = [
     desc: 'For large teams and enterprise needs',
     monthlyPrice: null,
     yearlyPrice: null,
-    color: 'border-white/10 hover:border-purple-500/30',
+    color: 'border-white/10',
     btnClass: 'btn-secondary',
     badge: null,
     features: [
@@ -76,8 +76,7 @@ export default function Pricing({ onOpenEnquiry }) {
   const [isYearly, setIsYearly] = useState(false)
 
   return (
-    <section id="pricing" className="py-24 bg-dark-800/30 relative overflow-hidden">
-      <div className="glow-orb w-96 h-96 bg-green-500 bottom-0 left-1/2 opacity-5" />
+    <section id="pricing" className="section-space bg-dark-800/30 relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -95,37 +94,37 @@ export default function Pricing({ onOpenEnquiry }) {
           </p>
 
           {/* Billing Toggle */}
-          <div className="inline-flex items-center gap-4 bg-dark-700 border border-white/10 rounded-full p-1.5">
+          <div className="inline-flex items-center gap-1 bg-dark-700 border border-white/10 rounded-full p-1.5">
             <button
-              onClick={() => setIsYearly(false)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all ${
-                !isYearly ? 'bg-green-500 text-white shadow-green-glow-sm' : 'text-gray-400 hover:text-white'
+              aria-pressed={!isYearly} onClick={() => setIsYearly(false)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all ${
+                !isYearly ? 'bg-green-500 text-dark-900' : 'text-gray-400 hover:text-white'
               }`}
             >
               Monthly
             </button>
             <button
-              onClick={() => setIsYearly(true)}
-              className={`px-5 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
-                isYearly ? 'bg-green-500 text-white shadow-green-glow-sm' : 'text-gray-400 hover:text-white'
+              aria-pressed={isYearly} onClick={() => setIsYearly(true)}
+              className={`px-4 py-2 rounded-full text-sm font-medium transition-all flex items-center gap-2 ${
+                isYearly ? 'bg-green-500 text-dark-900' : 'text-gray-400 hover:text-white'
               }`}
             >
               Yearly
-              <span className="bg-orange-500 text-white text-xs px-2 py-0.5 rounded-full font-semibold">-20%</span>
+              <span className="bg-dark-900 text-white text-xs px-2 py-0.5 rounded-full font-semibold">-20%</span>
             </button>
           </div>
         </div>
 
         {/* Plans */}
-        <div className="grid md:grid-cols-3 gap-6 items-start">
+        <div className="plans grid lg:grid-cols-3 gap-8 lg:gap-5">
           {plans.map((plan, i) => (
             <div
               key={i}
-              className={`relative border ${plan.color} rounded-2xl p-7 transition-all duration-300 hover:-translate-y-1 ${plan.badge ? 'bg-gradient-to-b from-green-500/5 to-dark-700' : 'bg-dark-700/50'}`}
+              className={`relative border ${plan.color} rounded-2xl p-7 transition-all duration-300 ${plan.badge ? 'bg-gradient-to-b from-green-500/5 to-dark-700' : 'bg-dark-700/50'}`}
             >
               {plan.badge && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <div className="flex items-center gap-1.5 bg-gradient-to-r from-green-500 to-emerald-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-green-glow-sm">
+                  <div className="flex items-center gap-1.5 whitespace-nowrap bg-green-500 text-dark-900 text-xs font-bold px-4 py-1.5 rounded-full">
                     <Star className="w-3.5 h-3.5" />
                     {plan.badge}
                   </div>
@@ -174,7 +173,7 @@ export default function Pricing({ onOpenEnquiry }) {
                   </div>
                 ))}
                 {plan.notIncluded.map((f, j) => (
-                  <div key={j} className="flex items-center gap-2.5 opacity-40">
+                  <div key={j} className="flex items-center gap-2.5 ">
                     <div className="w-4 h-4 flex items-center justify-center flex-shrink-0">
                       <div className="w-3 h-0.5 bg-gray-600 rounded"></div>
                     </div>

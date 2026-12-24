@@ -14,6 +14,24 @@ import CTA from './components/CTA'
 import Footer from './components/Footer'
 import EnquiryModal from './components/EnquiryModal'
 
+// Touch browsers can defer :active until release. Keep feedback on the
+// touched element until the gesture ends or becomes a scroll.
+function showTouchFeedback(event) {
+  if (event.pointerType !== 'touch' || !event.isPrimary) return
+  const target = event.target.closest(
+    '.hero .preview, .card-dark, .partner-card, .plans > div, .steps > div, .btn-primary, .btn-white, .btn-secondary, .social-link, .whatsapp a, button[aria-pressed]'
+  )
+  if (!target || target.matches(':disabled')) return
+  target.dataset.pressed = 'true'
+  const clear = () => {
+    delete target.dataset.pressed
+    window.removeEventListener('pointerup', clear)
+    window.removeEventListener('pointercancel', clear)
+  }
+  window.addEventListener('pointerup', clear)
+  window.addEventListener('pointercancel', clear)
+}
+
 export default function App() {
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState('')
@@ -28,8 +46,9 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-dark-900 text-white overflow-x-hidden">
+    <div onPointerDownCapture={showTouchFeedback} className="min-h-screen bg-dark-900 text-slate-50">
       <Navbar onOpenEnquiry={handleOpenEnquiry} />
+      <main>
       <Hero onOpenEnquiry={handleOpenEnquiry} />
       <TrustedBy />
       <Features />
@@ -41,6 +60,7 @@ export default function App() {
       <Testimonials />
       <FAQ />
       <CTA onOpenEnquiry={handleOpenEnquiry} />
+      </main>
       <Footer />
       <EnquiryModal
         isOpen={enquiryModalOpen}

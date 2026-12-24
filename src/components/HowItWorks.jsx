@@ -7,7 +7,6 @@ const steps = [
     title: 'Connect Your Number',
     description: 'Link your existing WhatsApp Business number or get a new one. Setup takes less than 5 minutes with our guided wizard.',
     color: 'text-green-400',
-    bg: 'bg-green-500/10 border-green-500/20',
   },
   {
     step: '02',
@@ -15,7 +14,6 @@ const steps = [
     title: 'Build Your Chatbot',
     description: 'Use our no-code drag-and-drop builder to create powerful conversation flows. Add quick replies, buttons, and media.',
     color: 'text-blue-400',
-    bg: 'bg-blue-500/10 border-blue-500/20',
   },
   {
     step: '03',
@@ -23,7 +21,6 @@ const steps = [
     title: 'Automate Workflows',
     description: 'Set triggers, conditions, and actions to automate follow-ups, reminders, abandoned cart recovery and more.',
     color: 'text-purple-400',
-    bg: 'bg-purple-500/10 border-purple-500/20',
   },
   {
     step: '04',
@@ -31,18 +28,16 @@ const steps = [
     title: 'Grow & Analyze',
     description: 'Monitor your campaigns in real-time. Track delivery, read rates, and conversions to optimize your strategy.',
     color: 'text-orange-400',
-    bg: 'bg-orange-500/10 border-orange-500/20',
   },
 ]
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="py-24 bg-dark-800/30 relative overflow-hidden">
-      <div className="glow-orb w-96 h-96 bg-green-600 bottom-0 left-0 opacity-5" />
+    <section id="how-it-works" className="section-space bg-dark-800 relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <div className="section-tag mb-5 mx-auto w-fit">
             <Workflow className="w-4 h-4" />
             Simple Process
@@ -57,15 +52,13 @@ export default function HowItWorks() {
         </div>
 
         {/* Steps */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-          {/* Connector line */}
-          <div className="hidden lg:block absolute top-16 left-[12.5%] right-[12.5%] h-0.5 bg-gradient-to-r from-green-500/20 via-blue-500/20 to-orange-500/20" />
+        <div className="steps grid lg:grid-cols-4 gap-8 relative">
 
           {steps.map((step, i) => (
-            <div key={i} className="relative text-center group">
+            <div key={i} className="relative lg:text-center">
               {/* Step number */}
               <div className="relative inline-flex flex-col items-center mb-6">
-                <div className={`w-16 h-16 rounded-2xl ${step.bg} border flex items-center justify-center group-hover:scale-110 transition-all duration-300`}>
+                <div className={`w-16 h-16 rounded-2xl bg-dark-600 border-dark-500 border flex items-center justify-center step-icon transition-all duration-300`}>
                   <step.icon className={`w-7 h-7 ${step.color}`} />
                 </div>
                 <div className={`absolute -top-2 -right-2 w-6 h-6 rounded-full bg-dark-800 border border-white/10 flex items-center justify-center`}>

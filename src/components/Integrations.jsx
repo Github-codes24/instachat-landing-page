@@ -17,12 +17,11 @@ const integrations = [
 
 export default function Integrations() {
   return (
-    <section id="integrations" className="py-24 relative overflow-hidden">
-      <div className="glow-orb w-80 h-80 bg-purple-600 bottom-0 right-0 opacity-5" />
+    <section id="integrations" className="section-space relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <div className="section-tag mb-5 mx-auto w-fit">
             <Plug className="w-4 h-4" />
             Integrations
@@ -38,17 +37,17 @@ export default function Integrations() {
         </div>
 
         {/* Integration Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-12">
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3 mb-10">
           {integrations.map((integration, i) => (
             <div
               key={i}
-              className="group bg-dark-700/50 border border-white/5 hover:border-white/15 rounded-2xl p-4 flex flex-col items-center gap-3 transition-all duration-300 hover:-translate-y-1 cursor-default"
+              className="partner-card group bg-dark-700/50 border border-white/5 rounded-2xl p-2 py-4 flex flex-col items-center gap-3 transition-all duration-300 cursor-default"
             >
-              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${integration.color} flex items-center justify-center text-2xl group-hover:scale-110 transition-transform shadow-lg`}>
+              <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${integration.color} flex items-center justify-center text-2xl group-hover:scale-105 transition-transform `}>
                 {integration.emoji}
               </div>
               <div className="text-center">
-                <div className="text-white text-xs font-medium">{integration.name}</div>
+                <div className="text-white text-sm font-medium">{integration.name}</div>
                 <div className="text-gray-600 text-xs mt-0.5">{integration.category}</div>
               </div>
             </div>
