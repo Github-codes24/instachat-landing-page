@@ -1,4 +1,6 @@
-import { useState, useEffect } from 'react'
+import BrandLogo from './BrandLogo'
+import LoginModal from './LoginModal'
+import { useState, useEffect, useRef } from 'react'
 import { Menu, X, ChevronDown } from 'lucide-react'
 
 const navLinks = [
@@ -18,158 +20,97 @@ const navLinks = [
 ]
 
 export default function Navbar({ onOpenEnquiry }) {
-  const [isScrolled, setIsScrolled] = useState(false)
-  const [mobileOpen, setMobileOpen] = useState(false)
-  const [openDropdown, setOpenDropdown] = useState(null)
+
+  const loginButton = useRef(null)
+  const [loginOpen, setLoginOpen] = useState(false)
+  const [mobile, setMobile] = useState(false)
+  const [product, setProduct] = useState(false)
+  const [active, setActive] = useState(location.hash)
+
+  function close() {
+    setMobile(false)
+    setProduct(false)
+  }
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20)
-    window.addEventListener('scroll', onScroll)
-    return () => window.removeEventListener('scroll', onScroll)
+    const update = () => setActive(location.hash)
+    const outside = e => { if (!e.target.closest('nav, dialog')) close() }
+    const desktop = matchMedia('(min-width: 1100px)')
+    desktop.addEventListener('change', close)
+    window.addEventListener('hashchange', update)
+    document.addEventListener('pointerdown', outside)
+    return () => {
+      desktop.removeEventListener('change', close)
+      window.removeEventListener('hashchange', update)
+      document.removeEventListener('pointerdown', outside)
+    }
   }, [])
 
+  function escape(e) {
+    if (e.key !== 'Escape') return
+    if (product) {
+      setProduct(false)
+      document.getElementById('product-toggle').focus()
+    } else if (mobile) {
+      close()
+      document.getElementById('menu-toggle').focus()
+    }
+  }
+
+  function link(item) {
+    return <a key={item.label} href={item.href} onClick={close}
+      aria-current={active === item.href ? 'location' : undefined}>{item.label}</a>
+  }
+
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      isScrolled
-        ? 'bg-dark-900/95 backdrop-blur-xl border-b border-white/5 shadow-lg'
-        : 'bg-transparent'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <a href="#" className="flex items-center group">
-            <img
-              src="/instachat-logo.png"
-              alt="InstaChat Logo"
-              className="h-10 md:h-12 w-auto object-contain group-hover:scale-105 transition-transform duration-300"
-            />
-          </a>
-
-          {/* Desktop Nav */}
-          <div className="hidden lg:flex items-center gap-1">
-            {navLinks.map((link, i) => (
-              <div key={i} className="relative group">
-                {link.children ? (
-                  <button
-                    className="flex items-center gap-1 px-4 py-2 text-gray-300 hover:text-white text-sm font-medium rounded-lg hover:bg-white/5 transition-all"
-                    onMouseEnter={() => setOpenDropdown(i)}
-                    onMouseLeave={() => setOpenDropdown(null)}
-                  >
-                    {link.label}
-                    <ChevronDown className="w-4 h-4 transition-transform group-hover:rotate-180" />
-                  </button>
-                ) : (
-                  <a
-                    href={link.href}
-                    className="px-4 py-2 text-gray-300 hover:text-white text-sm font-medium rounded-lg hover:bg-white/5 transition-all"
-                  >
-                    {link.label}
-                  </a>
-                )}
-                {link.children && (
-                  <div
-                    className="absolute top-full left-0 mt-1 w-52 bg-dark-700 border border-white/10 rounded-xl shadow-xl overflow-hidden opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200"
-                    onMouseEnter={() => setOpenDropdown(i)}
-                    onMouseLeave={() => setOpenDropdown(null)}
-                  >
-                    {link.children.map((child, j) => (
-                      <a
-                        key={j}
-                        href={child.href}
-                        className="flex items-center gap-3 px-4 py-3 text-sm text-gray-300 hover:text-white hover:bg-green-500/10 transition-all border-b border-white/5 last:border-0"
-                      >
-                        <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                        {child.label}
-                      </a>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
-
-          {/* CTA Buttons */}
-          <div className="hidden lg:flex items-center gap-3">
-            <a href="#" className="text-sm text-gray-300 hover:text-white font-medium transition-colors px-3 py-2">
-              Log In
-            </a>
-            <button
-              type="button"
-              onClick={() => onOpenEnquiry?.()}
-              className="btn-primary text-sm py-2.5 px-5"
-            >
-              Enquire Now
+    <>
+    <nav aria-label="Main" onKeyDown={escape}
+      onBlur={e => { if (!loginOpen && !e.currentTarget.contains(e.relatedTarget)) close() }}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <a href="#" className="brand" onClick={close}>
+          <BrandLogo />
+        </a>
+        <button id="menu-toggle" aria-label="Toggle navigation" aria-controls="navigation"
+          aria-expanded={mobile} onClick={() => { setMobile(!mobile); setProduct(false) }}>
+          {mobile ? <X /> : <Menu />}
+        </button>
+        <div id="navigation" className={mobile ? 'open' : ''}>
+          <div className="relative" onBlur={e => {
+            if (!e.currentTarget.contains(e.relatedTarget)) setProduct(false)
+          }}>
+            <button id="product-toggle" aria-expanded={product} aria-controls="products"
+              onClick={() => setProduct(!product)}>
+              Product <ChevronDown size={16} className={product ? 'rotate-180' : ''} />
             </button>
-          </div>
-
-          {/* Mobile Toggle */}
-          <button
-            className="lg:hidden p-2 text-gray-400 hover:text-white"
-            onClick={() => setMobileOpen(!mobileOpen)}
-          >
-            {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-      </div>
-
-      {/* Mobile Menu */}
-      {mobileOpen && (
-        <div className="lg:hidden bg-dark-800/98 backdrop-blur-xl border-t border-white/5">
-          <div className="max-w-7xl mx-auto px-4 py-4 space-y-1">
-            {navLinks.map((link, i) => (
-              <div key={i}>
-                {link.children ? (
-                  <>
-                    <button
-                      className="w-full flex items-center justify-between px-4 py-3 text-gray-300 hover:text-white text-sm font-medium rounded-lg hover:bg-white/5 transition-all"
-                      onClick={() => setOpenDropdown(openDropdown === i ? null : i)}
-                    >
-                      {link.label}
-                      <ChevronDown className={`w-4 h-4 transition-transform ${openDropdown === i ? 'rotate-180' : ''}`} />
-                    </button>
-                    {openDropdown === i && (
-                      <div className="pl-4 space-y-1 mt-1">
-                        {link.children.map((child, j) => (
-                          <a
-                            key={j}
-                            href={child.href}
-                            className="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-400 hover:text-white hover:bg-white/5 rounded-lg transition-all"
-                            onClick={() => setMobileOpen(false)}
-                          >
-                            <span className="w-1.5 h-1.5 rounded-full bg-green-500"></span>
-                            {child.label}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                  </>
-                ) : (
-                  <a
-                    href={link.href}
-                    className="block px-4 py-3 text-gray-300 hover:text-white text-sm font-medium rounded-lg hover:bg-white/5 transition-all"
-                    onClick={() => setMobileOpen(false)}
-                  >
-                    {link.label}
-                  </a>
-                )}
-              </div>
-            ))}
-            <div className="pt-4 border-t border-white/5 flex flex-col gap-3">
-              <a href="#" className="text-center text-sm text-gray-300 hover:text-white font-medium py-2">Log In</a>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false)
-                  onOpenEnquiry?.()
-                }}
-                className="btn-primary text-sm text-center py-3 w-full"
-              >
-                Enquire Now
-              </button>
+            <div id="products" className={product ? 'open' : ''}>
+              {navLinks[0].children.map(link)}
             </div>
           </div>
+          {navLinks.slice(1).map(link)}
+          <button ref={loginButton} className="btn-secondary" aria-haspopup="dialog"
+            onClick={() => { setProduct(false); setLoginOpen(true) }}>
+            Log In
+          </button>
+          <button className="btn-primary" onClick={() => {
+            if (mobile) document.getElementById('menu-toggle').focus()
+            close()
+            onOpenEnquiry()
+          }}>Enquire Now</button>
         </div>
-      )}
+      </div>
     </nav>
+    {loginOpen && (
+      <LoginModal onClose={() => {
+        setLoginOpen(false)
+        loginButton.current?.focus({ preventScroll: true })
+      }} onEnquire={() => {
+        setLoginOpen(false)
+        close()
+        const trigger = mobile ? document.getElementById('menu-toggle') : loginButton.current
+        trigger?.focus({ preventScroll: true })
+        onOpenEnquiry()
+      }} />
+    )}
+    </>
   )
 }

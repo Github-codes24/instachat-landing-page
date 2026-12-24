@@ -40,8 +40,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
-    <section className="py-24 bg-dark-800/30 relative overflow-hidden">
-      <div className="glow-orb w-80 h-80 bg-green-600 top-0 right-1/4 opacity-5" />
+    <section className="section-space bg-dark-800/30 relative overflow-hidden">
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -66,12 +65,12 @@ export default function FAQ() {
             <div
               key={i}
               className={`bg-dark-700/50 border rounded-xl overflow-hidden transition-all duration-300 ${
-                openIndex === i ? 'border-green-500/30 shadow-green-glow-sm' : 'border-white/5 hover:border-white/10'
+                openIndex === i ? 'border-green-500/30' : 'border-white/5 hover:border-white/10'
               }`}
             >
               <button
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
-                onClick={() => setOpenIndex(openIndex === i ? null : i)}
+                aria-expanded={openIndex === i} onClick={() => setOpenIndex(openIndex === i ? null : i)}
               >
                 <span className={`font-medium text-sm md:text-base transition-colors ${openIndex === i ? 'text-white' : 'text-gray-200'}`}>
                   {faq.q}

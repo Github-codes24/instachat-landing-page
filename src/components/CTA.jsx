@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react'
 import { ArrowRight, MessageCircle, Sparkles } from 'lucide-react'
 
 const perks = [
@@ -8,13 +9,39 @@ const perks = [
 ]
 
 export default function CTA({ onOpenEnquiry }) {
+  const whatsapp = useRef(null)
+
+  useEffect(() => {
+    const widget = whatsapp.current
+    let observer
+    // Only observe the corner occupied by the shortcut.
+    function watchCorner() {
+      observer?.disconnect()
+      const { top, left } = widget.getBoundingClientRect()
+      const covered = new Set()
+      observer = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) covered.add(entry.target)
+          else covered.delete(entry.target)
+        }
+        widget.dataset.covered = String(covered.size > 0)
+      }, { rootMargin: '-' + Math.floor(top) + 'px 0px 0px -' + Math.floor(left) + 'px' })
+      document.querySelectorAll('main :is(button,a,h1,h2,h3,p,.chat-bubble,.notice), footer :is(a,button,input)').forEach(item => {
+        if (!widget.contains(item)) observer.observe(item)
+      })
+    }
+    watchCorner()
+    window.addEventListener('resize', watchCorner)
+    return () => {
+      window.removeEventListener('resize', watchCorner)
+      observer.disconnect()
+    }
+  }, [])
+
   return (
-    <section className="py-24 relative overflow-hidden">
+    <section className="section-space relative overflow-hidden">
       {/* BG */}
       <div className="absolute inset-0 bg-gradient-to-br from-green-900/20 via-dark-900 to-emerald-900/10" />
-      <div className="glow-orb w-96 h-96 bg-green-500 top-0 left-1/4 opacity-10" />
-      <div className="glow-orb w-80 h-80 bg-emerald-600 bottom-0 right-1/4 opacity-8" />
-      <div className="absolute inset-0 grid-pattern opacity-30" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Badge */}
@@ -24,7 +51,7 @@ export default function CTA({ onOpenEnquiry }) {
         </div>
 
         {/* Headline */}
-        <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+        <h2 className="section-title mb-6">
           Ready to Transform Your{' '}
           <span className="gradient-text">WhatsApp Business?</span>
         </h2>
@@ -40,7 +67,7 @@ export default function CTA({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={() => onOpenEnquiry?.()}
-            className="btn-primary text-base py-4 px-10 inline-flex items-center justify-center gap-2 shadow-green-glow"
+            className="btn-primary text-base  inline-flex items-center justify-center gap-2"
           >
             Enquire Now
             <ArrowRight className="w-5 h-5" />
@@ -48,7 +75,7 @@ export default function CTA({ onOpenEnquiry }) {
           <button
             type="button"
             onClick={() => onOpenEnquiry?.()}
-            className="btn-white text-base py-4 px-10 inline-flex items-center justify-center gap-2"
+            className="btn-white text-base  inline-flex items-center justify-center gap-2"
           >
             <MessageCircle className="w-5 h-5 text-green-600" />
             Talk to Sales
@@ -66,12 +93,12 @@ export default function CTA({ onOpenEnquiry }) {
         </div>
 
         {/* WhatsApp floating button */}
-        <div className="fixed bottom-6 right-6 z-50">
+        <div className="whatsapp" ref={whatsapp}>
           <a
             href="https://wa.me/919999999999"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-14 h-14 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-green-glow hover:scale-110 transition-all duration-300 group"
+            className="flex items-center justify-center rounded-full bg-emerald-600 transition-colors"
             title="Chat with us on WhatsApp"
           >
             <svg className="w-7 h-7 text-white" fill="currentColor" viewBox="0 0 24 24">

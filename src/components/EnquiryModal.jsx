@@ -132,6 +132,7 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
       submitLockRef.current = false
       lastSubmittedSignatureRef.current = ''
 
+      const opener = document.activeElement
       const previousOverflow = document.body.style.overflow
       document.body.style.overflow = 'hidden'
 
@@ -141,6 +142,7 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
 
       return () => {
         clearTimeout(focusTimer)
+        opener?.focus({ preventScroll: true })
         document.body.style.overflow = previousOverflow
       }
     }
@@ -150,6 +152,16 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
     if (!isOpen) return
 
     const handleKeyDown = (event) => {
+      if (event.key === 'Tab') {
+        const controls = document.querySelectorAll('[role="dialog"] :is(button,input,select):enabled')
+        const first = controls[0]
+        const last = controls[controls.length - 1]
+        if (!first || !document.activeElement.closest('[role="dialog"]') ||
+            document.activeElement === (event.shiftKey ? first : last)) {
+          event.preventDefault()
+          ;(event.shiftKey ? last : first)?.focus()
+        }
+      }
       if (event.key === 'Escape' && !isSubmitting) {
         onClose()
       }
@@ -181,6 +193,7 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
     const validationErrors = validateEnquiryForm(formData)
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors)
+      document.getElementById('enquiry-' + Object.keys(validationErrors)[0])?.focus()
       return
     }
 
@@ -243,13 +256,13 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-sm "
       onClick={handleBackdropClick}
       role="dialog"
       aria-modal="true"
       aria-labelledby="enquiry-modal-title"
     >
-      <div className="relative w-full max-w-2xl bg-dark-800 border border-white/10 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div className="relative w-full max-w-2xl bg-dark-800 border border-white/10 rounded-2xl  overflow-hidden flex flex-col max-h-[94dvh]">
         {/* Header */}
         <div className="flex items-start justify-between gap-4 px-5 sm:px-7 py-5 bg-dark-700/70 border-b border-white/10">
           <div>
@@ -395,8 +408,8 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
                     ['businessEmail', 'Business Email'], ['businessMobileNumber', 'Business Mobile Number'], ['city', 'City'], ['state', 'State'], ['country', 'Country'],
                   ].map(([field, label, required]) => <div key={field}>
                     <label htmlFor={`enquiry-${field}`} className="mb-1.5 block text-xs font-medium text-gray-300">{label}{required && <span className="text-green-400"> *</span>}</label>
-                    {field === 'industry' ? <select id={`enquiry-${field}`} value={formData[field]} onChange={handleFieldChange(field)} className={getInputClass(field)} disabled={isSubmitting}><option value="">Select Industry</option>{INDUSTRY_OPTIONS.map((industry) => <option key={industry} value={industry}>{industry}</option>)}</select> : <input ref={field === 'businessName' ? firstInputRef : undefined} id={`enquiry-${field}`} type={field.toLowerCase().includes('email') ? 'email' : 'text'} value={formData[field]} onChange={handleFieldChange(field)} placeholder={label} className={getInputClass(field)} disabled={isSubmitting} />}
-                    {errors[field] && <p className="mt-1 text-xs text-red-400">{errors[field]}</p>}
+                    {field === 'industry' ? <select aria-required={required} aria-invalid={!!errors[field]} aria-describedby={errors[field] ? field + '-error' : undefined} id={`enquiry-${field}`} value={formData[field]} onChange={handleFieldChange(field)} className={getInputClass(field)} disabled={isSubmitting}><option value="">Select Industry</option>{INDUSTRY_OPTIONS.map((industry) => <option key={industry} value={industry}>{industry}</option>)}</select> : <input ref={field === 'businessName' ? firstInputRef : undefined} aria-required={required} aria-invalid={!!errors[field]} aria-describedby={errors[field] ? field + '-error' : undefined} id={`enquiry-${field}`} type={field.toLowerCase().includes('email') ? 'email' : field.endsWith('Number') ? 'tel' : 'text'} value={formData[field]} onChange={handleFieldChange(field)} placeholder={label} className={getInputClass(field)} disabled={isSubmitting} />}
+                    {errors[field] && <p id={field + '-error'} className="mt-1 text-xs text-red-400">{errors[field]}</p>}
                   </div>)}
                 </div>
               </section>
@@ -408,8 +421,8 @@ export default function EnquiryModal({ isOpen, onClose, initialPlan = '' }) {
                     ['contactPersonName', 'Contact Person Name'], ['contactEmail', 'Contact Email'], ['whatsappNumber', 'WhatsApp Number'],
                   ].map(([field, label, required]) => <div key={field}>
                     <label htmlFor={`enquiry-${field}`} className="mb-1.5 block text-xs font-medium text-gray-300">{label}{required && <span className="text-green-400"> *</span>}</label>
-                    <input id={`enquiry-${field}`} type={field.toLowerCase().includes('email') ? 'email' : 'text'} value={formData[field]} onChange={handleFieldChange(field)} placeholder={label} className={getInputClass(field)} disabled={isSubmitting} />
-                    {errors[field] && <p className="mt-1 text-xs text-red-400">{errors[field]}</p>}
+                    <input aria-required={required} aria-invalid={!!errors[field]} aria-describedby={errors[field] ? field + '-error' : undefined} id={`enquiry-${field}`} type={field.toLowerCase().includes('email') ? 'email' : field.endsWith('Number') ? 'tel' : 'text'} value={formData[field]} onChange={handleFieldChange(field)} placeholder={label} className={getInputClass(field)} disabled={isSubmitting} />
+                    {errors[field] && <p id={field + '-error'} className="mt-1 text-xs text-red-400">{errors[field]}</p>}
                   </div>)}
                 </div>
               </section>

@@ -65,12 +65,11 @@ const testimonials = [
 
 export default function Testimonials() {
   return (
-    <section className="py-24 relative overflow-hidden">
-      <div className="glow-orb w-96 h-96 bg-green-500 top-1/2 left-0 opacity-5" />
+    <section className="section-space relative overflow-hidden">
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16">
+        <div className="text-center mb-10">
           <div className="section-tag mb-5 mx-auto w-fit">
             <Star className="w-4 h-4" />
             Customer Stories
@@ -89,10 +88,10 @@ export default function Testimonials() {
           {testimonials.map((t, i) => (
             <div
               key={i}
-              className="group bg-dark-700/50 border border-white/5 hover:border-green-500/20 rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-green-glow-sm flex flex-col"
+              className="card-dark flex flex-col"
             >
               {/* Quote icon */}
-              <Quote className="w-8 h-8 text-green-500/30 mb-4" />
+              <Quote className="w-8 h-8 text-green-500/70 mb-4" />
 
               {/* Stars */}
               <div className="flex gap-1 mb-4">
@@ -127,7 +126,7 @@ export default function Testimonials() {
 
         {/* Rating summary */}
         <div className="mt-14 text-center">
-          <div className="inline-flex items-center gap-4 bg-dark-700 border border-white/10 rounded-2xl px-8 py-5">
+          <div className="ratings inline-flex items-center gap-4 bg-dark-700 border border-white/10 rounded-2xl px-8 py-5">
             <div className="text-center">
               <div className="flex gap-1 justify-center mb-1">
                 {Array.from({ length: 5 }).map((_, i) => (
