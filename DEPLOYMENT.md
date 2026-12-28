@@ -1,21 +1,20 @@
 # Netlify combined production build
 
-1. Review and commit the intended Vendor Panel changes in
-   Github-codes24/instachat-user-panel and push that revision before release.
-   The local prajakta base 52d942a51d4a4401e99b3be76839c44fadf12d40
-   lacks the working tree changes in useAuth.jsx, auth.js, index.css,
-   AuthLayout.jsx and VendorRegistrationPage.jsx. Include those changes
-   for matching session enforcement and embedded signup. Use git rev-parse HEAD
-   after committing. Never use a temporary test SHA or a branch name.
+1. netlify-build.mjs defaults to Github-codes24/instachat-user-panel
+   revision 17638477ab4bd1b2b6bd55fd6be90b7c02c5fe90 on prajakta.
+   This includes the authentication and signup changes from 8439f28.
+   For a new release, verify the pushed revision with git ls-remote origin
+   refs/heads/prajakta in the panel repository before updating the pin.
 2. The build uses SSH even for a public repository. In Netlify, open Project
    configuration > Developer settings > Continuous deployment > Deploy key.
    Generate a public key and add it to the panel GitHub repository under
    Settings > Deploy keys with write access disabled. Keep the private key
    in Netlify. Only allow trusted builds to access private sources.
    Never put credentials in repository URLs, files or VITE_* variables.
-3. Set these Netlify build environment variables for each combined deploy context
+3. Check the Builds scope for both Production and Deploy Previews.
 
-   - VENDOR_COMMIT = full lowercase 40-character SHA from step 1
+   - VENDOR_COMMIT is optional. Remove stale overrides or set the full
+     lowercase 40-character SHA from step 1.
    - VITE_API_BASE_URL = https://whatsapp-api-backend-van7.onrender.com
 
    Leave VENDOR_DIST and VITE_VENDOR_PANEL_URL unset. netlify.toml sets
@@ -27,7 +26,9 @@
    Netlify installs landing dependencies including dev dependencies. The script
    fetches the pinned panel into a fresh temporary checkout, runs npm ci
    and npm run build, then sets VENDOR_DIST for the landing build only.
-   Update VENDOR_COMMIT and rebuild when releasing a new panel revision.
+   If Netlify invokes npm run build with NETLIFY=true it runs the same
+   combined build. Both paths use build:landing for the final Vite step.
+   Confirm the deploy log shows Node 22.14.0 and the expected panel SHA.
    For a clean local reproduction use npm ci then npm run netlify:build
    with the same environment and SSH read access.
 5. Verify / loads marketing, signup renders inside the dialog and an approved
