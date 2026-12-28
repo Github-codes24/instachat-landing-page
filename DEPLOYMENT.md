@@ -1,4 +1,41 @@
-# Landing page and Vendor Panel
+# Netlify combined production build
+
+1. Review and commit the intended Vendor Panel changes in
+   Github-codes24/instachat-user-panel and push that revision before release.
+   The local prajakta base 52d942a51d4a4401e99b3be76839c44fadf12d40
+   lacks the working tree changes in useAuth.jsx, auth.js, index.css,
+   AuthLayout.jsx and VendorRegistrationPage.jsx. Include those changes
+   for matching session enforcement and embedded signup. Use git rev-parse HEAD
+   after committing. Never use a temporary test SHA or a branch name.
+2. The build uses SSH even for a public repository. In Netlify, open Project
+   configuration > Developer settings > Continuous deployment > Deploy key.
+   Generate a public key and add it to the panel GitHub repository under
+   Settings > Deploy keys with write access disabled. Keep the private key
+   in Netlify. Only allow trusted builds to access private sources.
+   Never put credentials in repository URLs, files or VITE_* variables.
+3. Set these Netlify build environment variables for each combined deploy context
+
+   - VENDOR_COMMIT = full lowercase 40-character SHA from step 1
+   - VITE_API_BASE_URL = https://whatsapp-api-backend-van7.onrender.com
+
+   Leave VENDOR_DIST and VITE_VENDOR_PANEL_URL unset. netlify.toml sets
+   NODE_VERSION to 22.14.0 for both apps. The panel tracks its production
+   channel settings URL. If changing API hosts also configure
+   VITE_CHANNEL_SETTINGS_API_URL to match the target endpoint.
+   Ensure the API allows the deployed HTTPS origin.
+4. Use the landing repository root, npm run netlify:build and publish dist.
+   Netlify installs landing dependencies including dev dependencies. The script
+   fetches the pinned panel into a fresh temporary checkout, runs npm ci
+   and npm run build, then sets VENDOR_DIST for the landing build only.
+   Update VENDOR_COMMIT and rebuild when releasing a new panel revision.
+   For a clean local reproduction use npm ci then npm run netlify:build
+   with the same environment and SSH read access.
+5. Verify / loads marketing, signup renders inside the dialog and an approved
+   vendor can click Dashboard and refresh /dashboard without signing in again.
+   Check /assets/ requests return JS or CSS. Keep public/_redirects unforced
+   so real files take precedence over the panel history fallback.
+
+## Local development
 
 Build the existing Vendor Panel with npm run build first. The landing build reads
 ../../userpanel/instachat-user-panel/dist by default. For a separate CI checkout,
@@ -37,7 +74,11 @@ cross-origin authentication. Never put a token in a link.
 ## Browser checks
 
 With Chrome installed, run these commands in the landing directory after
-building the panel. The test uses an isolated Chrome context and no API fixtures.
+building the panel. Each run uses an isolated Chrome context.
+After npm run netlify:build, skip npm run build below and set VENDOR_DIST
+to the absolute combined dist path for Vite preview only. The --fixture
+check simulates vendor API responses to verify one login across Dashboard
+navigation and reload. Run it separately from --login and --invalid.
 The optional --invalid check sends one invalid login to the configured API.
 The --login run requires an approved test vendor. Sign in directly
 in Chrome. The check signs that account out through the panel.
@@ -45,6 +86,7 @@ in Chrome. The check signs that account out through the panel.
     npm install --no-save --package-lock=false playwright-core
     npm run build
     node check.mjs
+    node check.mjs --fixture
     node check.mjs --invalid
     node check.mjs --login
 

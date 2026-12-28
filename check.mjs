@@ -157,6 +157,48 @@ try {
     'Fresh Chrome context, refresh, guest navigation, enquiry and widget passed',
   )
 
+  if (process.argv.includes('--fixture')) {
+    assert(!interactive && !process.env.TEST_URL)
+    const vendor = {
+      _id: 'fixture', email: 'test@example.com', firstName: 'Test',
+      approvalStatus: 'Approved', accountStatus: 'Active',
+    }
+    const iat = Math.floor(Date.now() / 1000)
+    const claims = { sub: vendor._id, iat, exp: iat + 600 }
+    const token = 'test.' + Buffer.from(JSON.stringify(claims)).toString('base64url') + '.test'
+    let logins = 0
+    let verified = 0
+    await context.route('**/*', route => {
+      const req = route.request()
+      const target = new URL(req.url())
+      if (target.origin === new URL(url).origin) return route.continue()
+      let data = {}
+      if (target.pathname === '/api/vendor/login') {
+        logins++
+        data = { token, vendor }
+      }
+      if (target.pathname === '/api/vendor/me') {
+        if (req.headers().authorization !== 'Bearer ' + token) return route.abort()
+        verified++
+        data = { vendor }
+      }
+      return route.fulfill({ json: { isSuccess: true, success: true, data } })
+    })
+    await page.click(guest)
+    await page.fill('#login-email', vendor.email)
+    await page.fill('#login-password', 'ReviewOnly123')
+    await page.click('dialog [type=submit]')
+    await page.click(dashboard)
+    await page.waitForURL(url + 'dashboard')
+    const menu = page.locator('[aria-label="Profile menu"]')
+    await menu.waitFor()
+    await page.reload()
+    await menu.waitFor()
+    assert.equal(logins, 1)
+    assert(verified >= 3)
+    console.log('Fixture login, Dashboard and authenticated reload passed')
+  }
+
   if (interactive) {
     await page.click(guest)
     console.log('Sign in with an approved vendor in Chrome within 3 minutes.')
