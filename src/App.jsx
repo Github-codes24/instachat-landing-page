@@ -1,3 +1,4 @@
+import FloatingChat from './components/FloatingChat'
 import { useState } from 'react'
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -62,6 +63,7 @@ export default function App() {
       <CTA onOpenEnquiry={handleOpenEnquiry} />
       </main>
       <Footer />
+      <FloatingChat />
       <EnquiryModal
         isOpen={enquiryModalOpen}
         onClose={handleCloseEnquiry}

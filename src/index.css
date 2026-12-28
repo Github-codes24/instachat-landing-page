@@ -38,7 +38,8 @@ nav > div { height: 72px; }
 #navigation :is(a,button):not([class^="btn"]):is(:active,[aria-current],[aria-expanded=true]) {
   @apply bg-green-500/10 text-green-400;
 }
-#navigation .btn-secondary { margin-left: auto; }
+#navigation .btn-secondary:not(.ml-0) { margin-left: auto; }
+#navigation .btn-secondary, #navigation .btn-primary { white-space: nowrap; padding-inline: 1rem; }
 #products { @apply absolute top-full w-52 bg-dark-600 border border-dark-500 rounded-xl p-2; }
 #products:not(.open) { visibility: hidden; opacity: 0; transform: translateY(-5px); }
 #products { transition: .18s; }
@@ -50,7 +51,7 @@ nav > div { height: 72px; }
     max-height: calc(100dvh - 72px); transition: .2s;
   }
   #navigation:not(.open) { opacity: 0; visibility: hidden; transform: translateY(-8px); }
-  #navigation .btn-secondary { margin: 0; }
+  #navigation .btn-secondary:not(.ml-0) { margin: 0; }
   #product-toggle { width: 100%; justify-content: space-between; }
   #products { position: static; width: 100%; }
   #products:not(.open) { display: none; }
@@ -84,9 +85,9 @@ nav > div { height: 72px; }
 input::placeholder { color: #94a3b8 !important; }
 footer { padding-bottom: env(safe-area-inset-bottom); }
 .whatsapp { position: fixed; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)); z-index: 30; }
-.whatsapp[data-covered=true]:not(:focus-within) { visibility: hidden; }
+
 .whatsapp a { width: 48px; height: 48px; }
-body:has([role=dialog],#navigation.open) .whatsapp { visibility: hidden; }
+
 @media(min-width:640px) {
   .stats > div + div { @apply border-l border-dark-500; }
 }
@@ -245,4 +246,25 @@ footer li a:is(:active,:focus-visible) { color: #4ade80; }
 @media (prefers-reduced-motion: reduce) {
   .brand-track ul[aria-hidden=true] { display: none; }
   #brand-row { mask-image: none; }
+}
+
+/* The registration iframe owns scrolling. Keep the shared logo and tabs fixed. */
+.login-panel[data-signup=true] {
+  display: flex;
+  flex-direction: column;
+  max-width: 48rem;
+  max-height: min(90vh, 100%);
+  padding: 24px;
+  overflow: hidden;
+}
+.login-panel[data-signup=true] > :is([role=tablist], .w-36) { flex-shrink: 0; }
+.login-panel[data-signup=true] #auth-1 {
+  height: var(--signup-height, 90vh);
+  min-height: 0;
+}
+#auth-1 iframe { display: block; height: 100%; background: #161e2c; }
+@media (max-height: 580px) {
+  .login-panel[data-signup=true] { padding-block: 12px; }
+  .login-panel[data-signup=true] > .w-36 { display: none; }
+  .login-panel[data-signup=true] [role=tablist] { margin-right: 36px; margin-bottom: 8px; }
 }
