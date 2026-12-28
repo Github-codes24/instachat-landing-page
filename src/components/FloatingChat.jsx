@@ -44,10 +44,10 @@ export default function FloatingChat() {
         aria-label="Toggle chatbot"
         aria-expanded={open}
         aria-controls="support-chat"
-        className="grid h-11 w-11 sm:h-12 sm:w-12 place-items-center rounded-full bg-green-500 text-dark-900"
+        className="grid h-16 w-16 place-items-center rounded-full bg-green-500 text-dark-900"
         onClick={() => setOpen(!open)}
       >
-        <Bot size={26} />
+        <Bot size={32} />
       </button>
       <a
         href={
@@ -58,11 +58,11 @@ export default function FloatingChat() {
         }
         target="_blank"
         rel="noopener noreferrer"
-        className="flex items-center justify-center rounded-full bg-emerald-600 transition-colors"
+        className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-600 transition-colors"
         title="Chat with us on WhatsApp"
       >
         <svg
-          className="w-7 h-7 text-white"
+          className="w-8 h-8 text-white"
           fill="currentColor"
           viewBox="0 0 24 24"
         >

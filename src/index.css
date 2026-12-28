@@ -84,9 +84,7 @@ nav > div { height: 72px; }
 [role=dialog] input, [role=dialog] select, footer input { font-size: 1rem; }
 input::placeholder { color: #94a3b8 !important; }
 footer { padding-bottom: env(safe-area-inset-bottom); }
-.whatsapp { position: fixed; right: 12px; bottom: max(12px,env(safe-area-inset-bottom)); z-index: 30; }
-
-.whatsapp a { width: 48px; height: 48px; }
+.whatsapp { position: fixed; right: 12px; bottom: calc(20px + max(12px,env(safe-area-inset-bottom))); z-index: 30; }
 
 @media(min-width:640px) {
   .stats > div + div { @apply border-l border-dark-500; }
@@ -103,7 +101,6 @@ footer { padding-bottom: env(safe-area-inset-bottom); }
   .ratings { flex-direction: column; width: 100%; }
   .ratings > .w-px { width: 100%; height: 1px; }
   #campaigns a, .hero :is(a,button) { flex: 1 0 148px; padding-inline: .5rem; font-size: .875rem; }
-  .whatsapp a { width: 44px; height: 44px; }
 }
 @media(max-width:399px) {
   .preview .notice { grid-column: span 2; padding: .5rem; }
@@ -140,6 +137,16 @@ footer { padding-bottom: env(safe-area-inset-bottom); }
 footer li a:is(:active,:focus-visible) { color: #4ade80; }
 
 @media(hover:hover) {
+  .whatsapp > button {
+    cursor: pointer;
+    transition: transform 300ms ease, box-shadow 300ms ease;
+  }
+  .whatsapp > button:hover {
+    box-shadow: var(--emerald-shadow);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .whatsapp > button:hover { transform: translateY(-4px) scale(1.1); }
+  }
   .hero .preview:hover, .hero .preview:hover .notice { animation-play-state: paused; }
   #navigation :is(a,button):not([class^="btn"]):hover { @apply bg-green-500/10 text-green-400; }
   footer li a:hover { color: #4ade80; }
