@@ -1,9 +1,55 @@
-import { useState } from 'react'
-import { Bot, X } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Bot, Loader2, Send, X } from 'lucide-react'
+import { sendAssistantMessage } from '../services/assistantService'
+
+const INITIAL_MESSAGES = [
+  {
+    id: 'welcome',
+    role: 'assistant',
+    text: 'Welcome to InstaChat! Ask me anything about plans, features, or WhatsApp automation.',
+  },
+]
 
 export default function FloatingChat() {
   const [draft, setDraft] = useState('')
   const [open, setOpen] = useState(false)
+  const [messages, setMessages] = useState(INITIAL_MESSAGES)
+  const [sending, setSending] = useState(false)
+  const [error, setError] = useState('')
+  const listRef = useRef(null)
+
+  useEffect(() => {
+    if (!open || !listRef.current) return
+    listRef.current.scrollTop = listRef.current.scrollHeight
+  }, [open, messages, sending])
+
+  async function handleSubmit(event) {
+    event.preventDefault()
+    const trimmed = draft.trim()
+    if (!trimmed || sending) return
+
+    const userMsg = { id: `user-${Date.now()}`, role: 'user', text: trimmed }
+    // Exclude the static welcome greeting from API history
+    const history = messages.filter((m) => m.id !== 'welcome')
+
+    setMessages((prev) => [...prev, userMsg])
+    setDraft('')
+    setError('')
+    setSending(true)
+
+    try {
+      const reply = await sendAssistantMessage({ message: trimmed, history })
+      setMessages((prev) => [
+        ...prev,
+        { id: `assistant-${Date.now()}`, role: 'assistant', text: reply },
+      ])
+    } catch (err) {
+      setError(err?.message || 'Something went wrong. Please try again.')
+    } finally {
+      setSending(false)
+    }
+  }
+
   return (
     <div
       className="whatsapp flex flex-col items-end gap-3"
@@ -14,30 +60,75 @@ export default function FloatingChat() {
       {open && (
         <aside
           id="support-chat"
-          aria-label="InstaChat support"
-          className="w-[min(21rem,calc(100vw-24px))] overflow-auto rounded-2xl border border-line bg-white p-4 shadow-xl"
+          aria-label="InstaChat AI Assistant"
+          className="flex max-h-[28rem] w-[min(22rem,calc(100vw-24px))] flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-xl"
         >
-          <div className="flex items-center justify-between">
-            <strong>InstaChat support</strong>
+          <div className="flex items-center justify-between border-b border-line px-4 py-3">
+            <div className="flex items-center gap-2">
+              <Bot size={18} className="text-emerald-600" />
+              <strong className="text-sm">InstaChat Assistant</strong>
+            </div>
             <button
+              type="button"
               aria-label="Close chat"
-              className="grid w-11 place-items-center"
+              className="grid h-8 w-8 place-items-center rounded-lg hover:bg-cream"
               onClick={() => setOpen(false)}
             >
-              <X size={20} />
+              <X size={18} />
             </button>
           </div>
-          <p className="my-3 text-sm">Welcome to InstaChat! How can we help?</p>
-          <p className="mb-3 text-sm text-muted">
-            Live chat is coming soon. Please use WhatsApp below to reach us.
-          </p>
-          <input
-            aria-label="Message"
-            value={draft}
-            onChange={(event) => setDraft(event.target.value)}
-            placeholder="Write a WhatsApp message"
-            className="w-full rounded-lg bg-cream px-3"
-          />
+
+          <div
+            ref={listRef}
+            className="flex-1 space-y-2.5 overflow-y-auto px-4 py-3 text-sm"
+          >
+            {messages.map((msg) => (
+              <div
+                key={msg.id}
+                className={
+                  msg.role === 'user'
+                    ? 'ml-auto max-w-[85%] whitespace-pre-wrap rounded-xl rounded-br-sm bg-emerald-600 px-3 py-2 text-white'
+                    : 'mr-auto max-w-[85%] whitespace-pre-wrap rounded-xl rounded-bl-sm bg-cream px-3 py-2 text-forest'
+                }
+              >
+                {msg.text}
+              </div>
+            ))}
+            {sending && (
+              <div className="mr-auto flex w-fit items-center gap-2 rounded-xl rounded-bl-sm bg-cream px-3 py-2 text-xs text-muted">
+                <Loader2 size={14} className="animate-spin" />
+                <span>Thinking...</span>
+              </div>
+            )}
+            {error && (
+              <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+                {error}
+              </p>
+            )}
+          </div>
+
+          <form
+            onSubmit={handleSubmit}
+            className="flex items-center gap-2 border-t border-line p-3"
+          >
+            <input
+              aria-label="Message"
+              value={draft}
+              onChange={(event) => setDraft(event.target.value)}
+              placeholder="Ask about InstaChat..."
+              maxLength={1000}
+              disabled={sending}
+              className="min-w-0 flex-1 rounded-lg bg-cream px-3 py-2 text-sm outline-none"
+            />
+            <button
+              type="submit"
+              aria-label="Send message"
+              disabled={sending || !draft.trim()}
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-emerald-600 text-white transition-opacity disabled:opacity-40"
+            >
+              <Send size={16} />
+            </button>
+          </form>
         </aside>
       )}
       <button
