@@ -19,8 +19,10 @@ if (!/^[a-f0-9]{40}$/.test(VENDOR_COMMIT ?? ''))
   throw new Error('Set VENDOR_COMMIT to the full reviewed Vendor Panel commit SHA.')
 if (!VITE_API_BASE_URL?.trim())
   throw new Error('Set VITE_API_BASE_URL for both apps.')
-if (VITE_VENDOR_PANEL_URL?.trim())
-  throw new Error('Unset VITE_VENDOR_PANEL_URL for same-origin sessions.')
+if (VITE_VENDOR_PANEL_URL?.trim()) {
+  execFileSync(process.execPath, [npm, 'run', 'build:landing'], { stdio: 'inherit' })
+  process.exit(0)
+}
 
 const panel = mkdtempSync(join(tmpdir(), 'instachat-panel-'))
 const sshDir = mkdtempSync(join(tmpdir(), 'instachat-ssh-'))

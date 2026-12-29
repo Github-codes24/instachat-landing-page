@@ -44,10 +44,11 @@ export default defineConfig(({ mode }) => {
     }
   }
   if (existsSync(join(dir, 'index.html'))) collect()
-  else
+  else if (env.VENDOR_DIST)
     throw new Error(
       'Build the Vendor Panel and set VENDOR_DIST to its dist directory.',
     )
+  else return { plugins: [react()] }
 
   return {
     plugins: [
