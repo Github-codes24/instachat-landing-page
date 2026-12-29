@@ -1,3 +1,4 @@
+import signupTheme from '../signup.css?inline'
 ﻿import { useLayoutEffect, useRef, useState } from 'react'
 import { ArrowRight, Eye, EyeOff, Loader2, Lock, Mail, X } from 'lucide-react'
 import BrandLogo from './BrandLogo'
@@ -37,6 +38,11 @@ export default function LoginModal({ onClose, onLogin, panel }) {
     const form = frame.contentDocument?.querySelector('.registration-embed')
     if (!form) return
 
+    // Only the same-origin embedded wizard receives the landing theme.
+    const theme = form.ownerDocument.createElement("style")
+    theme.textContent = signupTheme
+    form.ownerDocument.head.append(theme)
+
     const measure = () => {
       const section = form.querySelector('section')
       const overflow = section ? section.scrollHeight - section.clientHeight : 0
@@ -54,6 +60,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
     changes.observe(form, { childList: true, subtree: true })
     observe()
     return () => {
+      theme.remove()
       changes.disconnect()
       sizes.disconnect()
     }
@@ -181,13 +188,13 @@ export default function LoginModal({ onClose, onLogin, panel }) {
     >
       <div
         data-signup={signup}
-        className="login-panel relative min-w-0 w-full max-w-[440px] max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-slate-700 bg-dark-600 p-4 min-[375px]:p-6 sm:p-8"
+        className="login-panel relative min-w-0 w-full max-w-[440px] max-h-full overflow-y-auto overscroll-contain rounded-2xl border border-line bg-white p-4 min-[375px]:p-6 sm:p-8"
       >
         <button
           type="button"
           aria-label="Close login"
           onClick={() => dismiss()}
-          className="absolute top-2 right-2 grid w-11 place-items-center rounded-lg text-slate-400 hover:bg-white/5 hover:text-white"
+          className="absolute top-2 right-2 grid w-11 place-items-center rounded-lg text-muted hover:bg-cream hover:text-forest"
         >
           <X size={20} />
         </button>
@@ -197,7 +204,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
         <div
           role="tablist"
           aria-label="Vendor account"
-          className="mb-5 flex rounded-xl bg-dark-900 p-1"
+          className="mb-5 flex rounded-xl bg-cream p-1"
         >
           {['Login', 'Sign Up'].map((label, index) => {
             const selected = signup === Boolean(index)
@@ -212,7 +219,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
                 disabled={busy || closing}
                 className={
                   'flex-1 rounded-lg text-sm font-semibold ' +
-                  (selected ? 'bg-green-500 text-dark-900' : 'text-slate-300')
+                  (selected ? 'bg-green-500 text-forest' : 'text-muted')
                 }
                 onClick={() => {
                   if (index) setStarted(true)
@@ -239,7 +246,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
           </h2>
           <p
             id="login-subtitle"
-            className="text-center text-sm text-slate-400 mt-1"
+            className="text-center text-sm text-muted mt-1"
           >
             Log in to your InstaChat account.
           </p>
@@ -276,7 +283,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
             {errors.email && (
               <p
                 id="login-email-error"
-                className="mt-1 text-red-400"
+                className="mt-1 text-red-700"
                 role="alert"
               >
                 {errors.email}
@@ -306,7 +313,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
               />
               <button
                 type="button"
-                className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-slate-400 hover:text-green-400"
+                className="absolute inset-y-0 right-0 grid w-11 place-items-center rounded-lg text-muted hover:text-leaf"
                 aria-label={visible ? 'Hide password' : 'Show password'}
                 onClick={() => setVisible(!visible)}
               >
@@ -316,7 +323,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
             {errors.password && (
               <p
                 id="login-password-error"
-                className="mt-1 text-red-400"
+                className="mt-1 text-red-700"
                 role="alert"
               >
                 {errors.password}
@@ -324,7 +331,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
             )}
 
             <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 text-xs min-[420px]:text-sm">
-              <a href={panel + '/forgot-password'} className="text-green-400">
+              <a href={panel + '/forgot-password'} className="text-leaf">
                 Forgot password?
               </a>
             </div>
@@ -345,7 +352,7 @@ export default function LoginModal({ onClose, onLogin, panel }) {
             </button>
             <p
               role="status"
-              className="mt-3 text-center text-xs leading-5 text-slate-400"
+              className="mt-3 text-center text-xs leading-5 text-muted"
             >
               {message}
             </p>

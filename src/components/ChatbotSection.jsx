@@ -26,39 +26,39 @@ export default function ChatbotSection() {
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left - Chat mockup */}
           <div className="preview order-2 lg:order-1 mx-auto">
-            <div className="relative bg-dark-700 border border-white/10 rounded-3xl overflow-hidden  col-span-2">
+            <div className="relative bg-white border border-line rounded-3xl overflow-hidden  col-span-2">
               {/* Header */}
-              <div className="bg-emerald-800 px-4 py-3.5 flex items-center gap-3">
+              <div className="bg-mint px-4 py-3.5 flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                  <Bot className="w-6 h-6 text-white" />
+                  <Bot className="w-6 h-6 text-forest" />
                 </div>
                 <div>
-                  <div className="text-white font-semibold text-sm">InstaChat AI Assistant</div>
-                  <div className="text-green-100 text-xs">AI-Powered · Always On</div>
+                  <div className="text-forest font-semibold text-sm">InstaChat AI Assistant</div>
+                  <div className="text-leaf text-xs">AI-Powered · Always On</div>
                 </div>
                 <div className="ml-auto">
-                  <Sparkles className="w-5 h-5 text-white/70" />
+                  <Sparkles className="w-5 h-5 text-leaf" />
                 </div>
               </div>
 
               {/* Messages */}
-              <div className="p-4 space-y-3 bg-dark-800 min-h-72">
+              <div className="p-4 space-y-3 bg-white min-h-72">
                 {chatFlow.map((msg, i) => (
                   <div key={i} className={`flex ${msg.from === 'user' ? 'justify-end' : 'gap-2'}`}>
                     {msg.from === 'bot' && (
                       <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0 mt-1">
-                        <Bot className="w-4 h-4 text-green-400" />
+                        <Bot className="w-4 h-4 text-leaf" />
                       </div>
                     )}
                     <div className="max-w-xs">
                       <div className={`text-sm px-3.5 py-2.5 rounded-2xl whitespace-pre-line leading-relaxed ${
                         msg.from === 'bot'
-                          ? 'bg-dark-600 border border-white/5 text-gray-200 rounded-tl-sm'
-                          : 'bg-green-500/20 border border-green-500/20 text-gray-200 rounded-tr-sm'
+                          ? 'bg-white border border-line text-forest rounded-tl-sm'
+                          : 'bg-green-500/20 border border-green-500/20 text-forest rounded-tr-sm'
                       }`}>
                         {msg.msg}
                       </div>
-                      <div className={`text-xs text-gray-600 mt-0.5 ${msg.from === 'user' ? 'text-right mr-1' : 'ml-1'}`}>
+                      <div className={`text-xs text-muted mt-0.5 ${msg.from === 'user' ? 'text-right mr-1' : 'ml-1'}`}>
                         {msg.time} ✓✓
                       </div>
                     </div>
@@ -68,7 +68,7 @@ export default function ChatbotSection() {
                 {/* Quick replies */}
                 <div className="flex flex-wrap gap-2 pl-9">
                   {['Nike Air Max', 'Adidas Ultraboost', 'All Sneakers'].map(opt => (
-                    <span key={opt} className="text-xs border border-green-500/40 text-green-400 px-2.5 py-1 rounded-full hover:bg-green-500/10 transition-colors">
+                    <span key={opt} className="text-xs border border-green-500/40 text-leaf px-2.5 py-1 rounded-full hover:bg-green-500/10 transition-colors">
                       {opt}
                     </span>
                   ))}
@@ -76,8 +76,8 @@ export default function ChatbotSection() {
               </div>
 
               {/* Input */}
-              <div className="bg-dark-700 border-t border-white/5 px-3 py-2.5 flex items-center gap-2">
-                <div className="flex-1 bg-dark-600 border border-white/10 rounded-full px-4 py-2 text-sm text-gray-500">
+              <div className="bg-white border-t border-line px-3 py-2.5 flex items-center gap-2">
+                <div className="flex-1 bg-white border border-line rounded-full px-4 py-2 text-sm text-muted">
                   Reply...
                 </div>
                 <div className="w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center hover:scale-105 transition-transform">
@@ -91,11 +91,11 @@ export default function ChatbotSection() {
             {/* Stats floating */}
             <div className="notice text-center">
               <div className="text-3xl font-bold gradient-text">3x</div>
-              <div className="text-xs text-gray-400 mt-0.5">Faster Response</div>
+              <div className="text-xs text-muted mt-0.5">Faster Response</div>
             </div>
             <div className="notice text-center">
-              <div className="text-3xl font-bold text-blue-400">24/7</div>
-              <div className="text-xs text-gray-400 mt-0.5">Always Available</div>
+              <div className="text-3xl font-bold text-blue-700">24/7</div>
+              <div className="text-xs text-muted mt-0.5">Always Available</div>
             </div>
           </div>
 
@@ -117,8 +117,8 @@ export default function ChatbotSection() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
               {capabilities.map((cap, i) => (
                 <div key={i} className="flex items-center gap-2.5">
-                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0" />
-                  <span className="text-gray-300 text-sm">{cap}</span>
+                  <CheckCircle className="w-5 h-5 text-leaf flex-shrink-0" />
+                  <span className="text-muted text-sm">{cap}</span>
                 </div>
               ))}
             </div>

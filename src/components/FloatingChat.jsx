@@ -15,7 +15,7 @@ export default function FloatingChat() {
         <aside
           id="support-chat"
           aria-label="InstaChat support"
-          className="w-[min(21rem,calc(100vw-24px))] max-h-[calc(100dvh-150px)] overflow-auto rounded-2xl border border-dark-500 bg-dark-800 p-4 shadow-xl"
+          className="w-[min(21rem,calc(100vw-24px))] max-h-[calc(100dvh-150px)] overflow-auto rounded-2xl border border-line bg-white p-4 shadow-xl"
         >
           <div className="flex items-center justify-between">
             <strong>InstaChat support</strong>
@@ -28,7 +28,7 @@ export default function FloatingChat() {
             </button>
           </div>
           <p className="my-3 text-sm">Welcome to InstaChat! How can we help?</p>
-          <p className="mb-3 text-sm text-slate-300">
+          <p className="mb-3 text-sm text-muted">
             Live chat is coming soon. Please use WhatsApp below to reach us.
           </p>
           <input
@@ -36,7 +36,7 @@ export default function FloatingChat() {
             value={draft}
             onChange={(event) => setDraft(event.target.value)}
             placeholder="Write a WhatsApp message"
-            className="w-full rounded-lg bg-dark-900 px-3"
+            className="w-full rounded-lg bg-cream px-3"
           />
         </aside>
       )}
@@ -44,7 +44,7 @@ export default function FloatingChat() {
         aria-label="Toggle chatbot"
         aria-expanded={open}
         aria-controls="support-chat"
-        className="grid h-16 w-16 place-items-center rounded-full bg-green-500 text-dark-900"
+        className="grid h-16 w-16 place-items-center rounded-full bg-green-500 text-forest"
         onClick={() => setOpen(!open)}
       >
         <Bot size={32} />

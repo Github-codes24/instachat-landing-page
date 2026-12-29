@@ -1,11 +1,5 @@
-import { ArrowRight, Play, CheckCircle, Zap, Users, MessageSquare } from 'lucide-react'
-
-const stats = [
-  { value: '50K+', label: 'Active Businesses' },
-  { value: '500M+', label: 'Messages Sent' },
-  { value: '98%', label: 'Delivery Rate' },
-  { value: '4.9★', label: 'User Rating' },
-]
+import Workflow from "./Workflow"
+import { ArrowRight, Play, CheckCircle, Zap, Users, MessageSquare, Smile, Paperclip, MoreVertical, ChevronLeft } from 'lucide-react'
 
 const badges = [
   { icon: CheckCircle, text: 'Official WhatsApp Business API' },
@@ -34,7 +28,7 @@ export default function Hero({ onOpenEnquiry }) {
             </h1>
 
             {/* Subheadline */}
-            <p className="text-slate-300 text-base xl:text-lg leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0">
+            <p className="text-muted text-base xl:text-lg leading-relaxed mb-6 max-w-xl mx-auto lg:mx-0">
               Reply instantly with AI Chatbot · Automate follow-ups & workflows ·
               Send bulk personalized campaigns · Track & manage leads easily
             </p>
@@ -42,8 +36,8 @@ export default function Hero({ onOpenEnquiry }) {
             {/* Badges */}
             <div className="benefits">
               {badges.map((badge, i) => (
-                <span key={i} className="flex items-center gap-1.5 text-sm text-slate-300">
-                  <badge.icon className="w-4 h-4 text-green-400" />
+                <span key={i} className="flex items-center gap-1.5 text-sm text-muted">
+                  <badge.icon className="w-4 h-4 text-leaf" />
                   {badge.text}
                 </span>
               ))}
@@ -68,71 +62,68 @@ export default function Hero({ onOpenEnquiry }) {
           </div>
 
           {/* Right Content - Chat UI Mockup */}
-          <div className="relative flex justify-center">
+          <div className="hero-demo">
             <div className="preview">
               {/* Phone mockup */}
-              <div className="relative bg-dark-700 border border-white/10 rounded-3xl  overflow-hidden">
+              <div className="relative bg-white border border-line rounded-3xl  overflow-hidden">
                 {/* Phone header */}
-                <div className="bg-dark-600 px-4 py-3 flex items-center gap-3 border-b border-white/5">
-                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-white font-bold text-sm">D</div>
+                <div className="bg-white px-4 py-3 flex items-center gap-3 border-b border-line">
+                  <ChevronLeft size={20} aria-hidden="true" />
+                  <div className="w-10 h-10 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center text-forest font-bold text-sm">D</div>
                   <div>
-                    <div className="text-white text-sm font-semibold">InstaChat Bot</div>
-                    <div className="text-green-400 text-xs flex items-center gap-1">
+                    <div className="text-forest text-sm font-semibold">InstaChat Bot</div>
+                    <div className="text-leaf text-xs flex items-center gap-1">
                       <span className="w-1.5 h-1.5 rounded-full bg-green-400 inline-block"></span>
                       Online
                     </div>
                   </div>
-                  <div className="ml-auto flex gap-2">
-                    <div className="w-2 h-2 rounded-full bg-red-500"></div>
-                    <div className="w-2 h-2 rounded-full bg-yellow-500"></div>
-                    <div className="w-2 h-2 rounded-full bg-green-500"></div>
-                  </div>
+                  <MoreVertical className="ml-auto" size={20} aria-hidden="true" />
                 </div>
 
                 {/* Chat messages */}
                 <div className="p-4 space-y-3 chat-feed">
                   {/* Incoming */}
                   <div className="chat-bubble flex gap-2 max-w-xs">
-                    <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-green-400 flex-shrink-0 mt-1">D</div>
+                    <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-leaf flex-shrink-0 mt-1">D</div>
                     <div>
-                      <div className="bg-dark-600 border border-white/5 text-gray-200 text-sm px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
+                      <div className="bg-white border border-line text-forest text-sm px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
                         👋 Hi! Welcome to Digitpic. How can I help you today?
                       </div>
-                      <div className="text-xs text-gray-600 mt-1 ml-1">10:24 AM ✓✓</div>
+                      <div className="text-xs text-muted mt-1 ml-1">10:24 AM ✓✓</div>
                     </div>
                   </div>
 
                   {/* Outgoing */}
                   <div className="chat-bubble flex justify-end">
                     <div>
-                      <div className="bg-green-500/20 border border-green-500/20 text-gray-200 text-sm px-3.5 py-2.5 rounded-2xl rounded-tr-sm max-w-full">
+                      <div className="bg-green-500/20 border border-green-500/20 text-forest text-sm px-3.5 py-2.5 rounded-2xl rounded-tr-sm max-w-full">
                         I want to know about pricing
                       </div>
-                      <div className="text-xs text-gray-600 mt-1 mr-1 text-right">10:24 AM ✓✓</div>
+                      <div className="text-xs text-muted mt-1 mr-1 text-right">10:24 AM ✓✓</div>
                     </div>
                   </div>
 
                   {/* Incoming - quick reply */}
                   <div className="chat-bubble flex gap-2 max-w-xs">
-                    <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-green-400 flex-shrink-0 mt-1">D</div>
+                    <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-leaf flex-shrink-0 mt-1">D</div>
                     <div className="space-y-2">
-                      <div className="bg-dark-600 border border-white/5 text-gray-200 text-sm px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
+                      <div className="bg-white border border-line text-forest text-sm px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
                         Sure! We have 3 plans — Starter, Growth & Enterprise. 🚀
                         <br/>Which one fits your business?
                       </div>
                       <div className="flex flex-wrap gap-2">
                         {['Starter 🌱', 'Growth 🚀', 'Enterprise 🏢'].map(opt => (
-                          <span key={opt} className="text-xs border border-green-500/40 text-green-400 px-2.5 py-1 rounded-full hover:bg-green-500/10 transition-colors">{opt}</span>
+                          <span key={opt} className="text-xs border border-green-500/40 text-leaf px-2.5 py-1 rounded-full hover:bg-green-500/10 transition-colors">{opt}</span>
                         ))}
                       </div>
-                      <div className="text-xs text-gray-600 ml-1">10:25 AM ✓✓</div>
+                      <div className="text-xs text-muted ml-1">10:25 AM ✓✓</div>
                     </div>
                   </div>
 
                   {/* Typing indicator */}
                   <div className="chat-bubble flex gap-2">
-                    <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-green-400 flex-shrink-0">D</div>
-                    <div className="bg-dark-600 border border-white/5 px-3.5 py-3 rounded-2xl rounded-tl-sm flex gap-1 items-center">
+                    <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-leaf flex-shrink-0">D</div>
+                    <div className="bg-white border border-line px-3.5 py-3 rounded-2xl rounded-tl-sm flex gap-1 items-center">
                       <div className="typing-dot w-2 h-2 rounded-full bg-gray-500"></div>
                       <div className="typing-dot w-2 h-2 rounded-full bg-gray-500"></div>
                       <div className="typing-dot w-2 h-2 rounded-full bg-gray-500"></div>
@@ -141,9 +132,11 @@ export default function Hero({ onOpenEnquiry }) {
                 </div>
 
                 {/* Input bar */}
-                <div className="bg-dark-600 border-t border-white/5 px-3 py-2.5 flex items-center gap-2">
-                  <div className="flex-1 bg-dark-700 border border-white/10 rounded-full px-4 py-2 text-sm text-gray-500">
+                <div className="bg-white border-t border-line px-3 py-2.5 flex items-center gap-2">
+                  <div className="flex-1 flex items-center gap-2 bg-white border border-line rounded-full px-4 py-2 text-sm text-muted">
+                    <Smile size={18} aria-hidden="true" />
                     Type a message...
+                    <Paperclip size={16} className="ml-auto" aria-hidden="true" />
                   </div>
                   <div className="w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center hover:scale-105 transition-transform">
                     <svg className="w-4 h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
@@ -157,38 +150,19 @@ export default function Hero({ onOpenEnquiry }) {
               <div className="notice">
                 <div className="flex items-center gap-2 text-sm">
                   <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
-                    <MessageSquare className="w-4 h-4 text-green-400" />
+                    <MessageSquare className="w-4 h-4 text-leaf" />
                   </div>
                   <div>
-                    <div className="text-white text-xs font-medium">New Lead</div>
-                    <div className="text-gray-500 text-xs">+91 98765 43210</div>
+                    <div className="text-forest text-xs font-medium">New Lead</div>
+                    <div className="text-muted text-xs">+91 98765 43210</div>
                   </div>
                 </div>
               </div>
 
-              <div className="notice">
-                <div className="flex items-center gap-2 text-sm">
-                  <div className="w-8 h-8 rounded-full bg-green-500/20 flex items-center justify-center">
-                    <Zap className="w-4 h-4 text-green-400" />
-                  </div>
-                  <div>
-                    <div className="text-white text-xs font-medium">Campaign Sent</div>
-                    <div className="text-green-400 text-xs">12,480 delivered ✓</div>
-                  </div>
-                </div>
-              </div>
             </div>
+            <Workflow />
           </div>
         </div>
-            {/* Stats */}
-            <div className="grid grid-cols-2 sm:grid-cols-4 stats">
-              {stats.map((stat, i) => (
-                <div key={i} className="text-center">
-                  <div className="text-2xl md:text-3xl font-bold gradient-text">{stat.value}</div>
-                  <div className="text-xs text-gray-500 mt-0.5">{stat.label}</div>
-                </div>
-              ))}
-            </div>
       </div>
     </section>
   )

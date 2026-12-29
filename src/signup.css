@@ -1,0 +1,51 @@
+/* Loaded only in the combined site's registration iframe. */
+html:has(.registration-embed), body:has(.registration-embed) {
+  color-scheme: light;
+  scrollbar-color: #a8bdb1 #fafaf8;
+  background: white;
+  color: #073d2c;
+}
+.registration-embed {
+  --color-slate-900: #073d2c;
+  --color-slate-700: #234637;
+  --color-slate-600: #496456;
+  --color-slate-500: #496456;
+  --color-slate-400: #526b5d;
+  --color-slate-300: #bed2c5;
+  --color-slate-200: #e1e9e3;
+  --color-slate-100: #eef6ed;
+  --color-slate-50: #fafaf8;
+  --color-red-500: #bc2638;
+  --color-red-600: #af2235;
+  --color-red-700: #881729;
+  --color-red-50: #fff4f3;
+  --color-amber-700: #854400;
+  --color-brand-600: #22c55e;
+}
+.registration-embed .registration-progress .step-label,
+.registration-embed dt,
+.registration-embed select:has(option[value=""]:checked) { color: #496456; }
+.registration-embed input::placeholder { color: #587064; }
+.registration-embed :is(label, dd, span > input, option),
+.registration-embed label > :is(input, select, span:has(input)) {
+  color: #073d2c;
+  background: white;
+}
+.registration-embed label > :is(input, select, span:has(input)):not(.border-red-400):not(:focus-within) {
+  border-color: #a8bdb1;
+}
+.registration-embed :is(.registration-heading, section) .text-emerald-700,
+.registration-embed label button:hover { color: #087740; }
+.registration-embed .registration-heading > div:first-child,
+.registration-embed section button:hover { background: #e5f8ce; }
+.registration-embed section .rounded-xl.bg-white,
+.registration-embed section .rounded-lg:not(:has(> label)) { background: #fafaf8; }
+/* The panel's rounded review blocks share a utility with its inputs. */
+.registration-embed section label > .rounded-lg:is(input, select, span:has(input)) {
+  padding: 10px 14px;
+  line-height: 24px;
+  background: white;
+}
+.registration-embed section label > span.rounded-lg:has(input) { padding: 0; }
+.registration-embed section label > span > input { padding-block: 0; }
+.registration-embed :focus-visible { outline: 2px solid #087740; outline-offset: 2px; }

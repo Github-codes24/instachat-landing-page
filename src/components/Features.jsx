@@ -74,25 +74,25 @@ export default function Features() {
         </div>
 
         {/* Features Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+        <div className="grid auto-rows-fr grid-cols-1 sm:grid-cols-2 min-[1100px]:grid-cols-4 gap-5">
           {features.map((feature, i) => (
             <div
               key={i}
-              className="card-dark"
+              className="surface-card"
             >
               {/* Badge */}
-              <div className="float-right inline-flex items-center text-xs font-medium text-gray-400 bg-white/5 px-2.5 py-1 rounded-full mb-4">
+              <div className="float-right inline-flex items-center text-xs font-medium text-muted bg-cream px-2.5 py-1 rounded-full mb-4">
                 {feature.badge}
               </div>
 
               {/* Icon */}
               <div className="feature-icon w-11 h-11 rounded-xl bg-green-500/10 flex items-center justify-center mb-4">
-                <feature.icon className="w-6 h-6 text-green-400" />
+                <feature.icon className="w-6 h-6 text-leaf" />
               </div>
 
               {/* Content */}
-              <h3 className="text-white font-semibold text-lg mb-2">{feature.title}</h3>
-              <p className="text-slate-300 text-sm leading-relaxed">{feature.description}</p>
+              <h3 className="text-forest font-semibold text-lg mb-2">{feature.title}</h3>
+              <p className="text-muted text-sm leading-relaxed">{feature.description}</p>
 
             </div>
           ))}

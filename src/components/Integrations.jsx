@@ -41,14 +41,14 @@ export default function Integrations() {
           {integrations.map((integration, i) => (
             <div
               key={i}
-              className="partner-card group bg-dark-700/50 border border-white/5 rounded-2xl p-2 py-4 flex flex-col items-center gap-3 transition-all duration-300 cursor-default"
+              className="partner-card group bg-white border border-line rounded-2xl p-2 py-4 flex flex-col items-center gap-3 transition-all duration-300 cursor-default"
             >
               <div className={`w-12 h-12 rounded-xl bg-gradient-to-br ${integration.color} flex items-center justify-center text-2xl group-hover:scale-105 transition-transform `}>
                 {integration.emoji}
               </div>
               <div className="text-center">
-                <div className="text-white text-sm font-medium">{integration.name}</div>
-                <div className="text-gray-600 text-xs mt-0.5">{integration.category}</div>
+                <div className="text-forest text-sm font-medium">{integration.name}</div>
+                <div className="text-muted text-xs mt-0.5">{integration.category}</div>
               </div>
             </div>
           ))}
@@ -56,12 +56,12 @@ export default function Integrations() {
 
         {/* Bottom Row */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
-            <Link className="w-4 h-4 text-green-400" />
+          <div className="flex items-center gap-2 text-muted text-sm">
+            <Link className="w-4 h-4 text-leaf" />
             <span>100+ integrations available</span>
           </div>
           <span className="hidden sm:block text-gray-700">•</span>
-          <div className="flex items-center gap-2 text-gray-400 text-sm">
+          <div className="flex items-center gap-2 text-muted text-sm">
             <span>+ REST API & Webhooks for custom integrations</span>
           </div>
           <a href="#" className="btn-secondary text-sm py-2 px-5 inline-flex items-center gap-1.5">
