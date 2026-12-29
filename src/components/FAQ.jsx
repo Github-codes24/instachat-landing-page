@@ -40,7 +40,7 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
-    <section className="section-space bg-dark-800/30 relative overflow-hidden">
+    <section className="section-space bg-white relative overflow-hidden">
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
@@ -55,7 +55,7 @@ export default function FAQ() {
           </h2>
           <p className="section-subtitle mx-auto">
             Everything you need to know about Digitpic. Can't find the answer?{' '}
-            <a href="#" className="text-green-400 hover:underline">Chat with us on WhatsApp.</a>
+            <a href="#" className="text-leaf hover:underline">Chat with us on WhatsApp.</a>
           </p>
         </div>
 
@@ -64,25 +64,25 @@ export default function FAQ() {
           {faqs.map((faq, i) => (
             <div
               key={i}
-              className={`bg-dark-700/50 border rounded-xl overflow-hidden transition-all duration-300 ${
-                openIndex === i ? 'border-green-500/30' : 'border-white/5 hover:border-white/10'
+              className={`bg-white border rounded-xl overflow-hidden transition-all duration-300 ${
+                openIndex === i ? 'border-green-500/30' : 'border-line hover:border-line'
               }`}
             >
               <button
                 className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left"
                 aria-expanded={openIndex === i} onClick={() => setOpenIndex(openIndex === i ? null : i)}
               >
-                <span className={`font-medium text-sm md:text-base transition-colors ${openIndex === i ? 'text-white' : 'text-gray-200'}`}>
+                <span className={`font-medium text-sm md:text-base transition-colors ${openIndex === i ? 'text-forest' : 'text-forest'}`}>
                   {faq.q}
                 </span>
                 <ChevronDown
-                  className={`w-5 h-5 flex-shrink-0 text-gray-400 transition-transform duration-300 ${
-                    openIndex === i ? 'rotate-180 text-green-400' : ''
+                  className={`w-5 h-5 flex-shrink-0 text-muted transition-transform duration-300 ${
+                    openIndex === i ? 'rotate-180 text-leaf' : ''
                   }`}
                 />
               </button>
               {openIndex === i && (
-                <div className="px-6 pb-5 text-gray-400 text-sm leading-relaxed border-t border-white/5 pt-4">
+                <div className="px-6 pb-5 text-muted text-sm leading-relaxed border-t border-line pt-4">
                   {faq.a}
                 </div>
               )}
@@ -92,7 +92,7 @@ export default function FAQ() {
 
         {/* Contact CTA */}
         <div className="mt-10 text-center">
-          <p className="text-gray-500 text-sm mb-4">Still have questions?</p>
+          <p className="text-muted text-sm mb-4">Still have questions?</p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a href="#" className="btn-primary py-2.5 px-6 text-sm inline-flex items-center justify-center gap-2">
               💬 Chat with Support

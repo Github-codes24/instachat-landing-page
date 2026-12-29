@@ -13,9 +13,6 @@ export default function BrandLogo() {
             -0.75 1 0 0 0
             -0.5 0 1 0 0
             -1.2 0 0 0 1.12" result="mark" />
-          {/* Only the original Insta lettering needs a light foreground. */}
-          <feFlood x="283" y="190" width="326" height="200" floodColor="#f8fafc" />
-          <feComposite in2="mark" operator="atop" />
         </filter>
       </defs>
       <image href="/instachat-logo.jpg" width="1024" height="682" filter={`url(#${id})`} />

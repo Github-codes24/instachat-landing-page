@@ -11,11 +11,11 @@ export default function CTA({ onOpenEnquiry }) {
   return (
     <section className="section-space relative overflow-hidden">
       {/* BG */}
-      <div className="absolute inset-0 bg-gradient-to-br from-green-900/20 via-dark-900 to-emerald-900/10" />
+      <div className="absolute inset-0 closing-wash" />
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
         {/* Badge */}
-        <div className="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/30 text-green-400 text-sm font-medium px-5 py-2.5 rounded-full mb-8 mx-auto">
+        <div className="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/30 text-leaf text-sm font-medium px-5 py-2.5 rounded-full mb-8 mx-auto">
           <Sparkles className="w-4 h-4" />
           Join 50,000+ businesses already growing with Digitpic
         </div>
@@ -27,7 +27,7 @@ export default function CTA({ onOpenEnquiry }) {
         </h2>
 
         {/* Subtext */}
-        <p className="text-gray-400 text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto">
+        <p className="text-muted text-lg md:text-xl leading-relaxed mb-10 max-w-2xl mx-auto">
           Start for free today. No technical skills needed. Get your first AI chatbot live
           and your first campaign sent in under 10 minutes.
         </p>
@@ -47,7 +47,7 @@ export default function CTA({ onOpenEnquiry }) {
             onClick={() => onOpenEnquiry?.()}
             className="btn-white text-base  inline-flex items-center justify-center gap-2"
           >
-            <MessageCircle className="w-5 h-5 text-green-600" />
+            <MessageCircle className="w-5 h-5 text-leaf" />
             Talk to Sales
           </button>
         </div>
@@ -55,7 +55,7 @@ export default function CTA({ onOpenEnquiry }) {
         {/* Perks */}
         <div className="flex flex-wrap justify-center gap-6">
           {perks.map((perk, i) => (
-            <div key={i} className="flex items-center gap-2 text-sm text-gray-400">
+            <div key={i} className="flex items-center gap-2 text-sm text-muted">
               <span>{perk.emoji}</span>
               <span>{perk.text}</span>
             </div>

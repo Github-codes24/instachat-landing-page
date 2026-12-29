@@ -8,7 +8,12 @@ export default {
   theme: {
     extend: {
       colors: {
-        gray: {400:'#94A3B8',500:'#94A3B8',600:'#94A3B8'},
+        forest: '#073D2C',
+        leaf: '#087740',
+        muted: '#496456',
+        line: '#E1E9E3',
+        cream: '#FAFAF8',
+        mint: '#E5F8CE',
         green: {
           400: '#4ade80',
           500: '#22c55e',

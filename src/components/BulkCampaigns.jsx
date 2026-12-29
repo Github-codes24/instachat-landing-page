@@ -5,28 +5,28 @@ const campaignStats = [
     label: 'Messages Sent',
     value: '24,580',
     icon: Megaphone,
-    color: 'text-green-400',
+    color: 'text-leaf',
   },
   {
     label: 'Delivered',
     value: '24,201',
     pct: '98.5%',
     icon: CheckCircle,
-    color: 'text-blue-400',
+    color: 'text-blue-700',
   },
   {
     label: 'Read',
     value: '18,942',
     pct: '78.3%',
     icon: TrendingUp,
-    color: 'text-purple-400',
+    color: 'text-purple-700',
   },
   {
     label: 'Clicked',
     value: '7,205',
     pct: '38.0%',
     icon: Users,
-    color: 'text-orange-400',
+    color: 'text-orange-700',
   },
 ]
 
@@ -43,7 +43,7 @@ export default function BulkCampaigns() {
   return (
     <section
       id="campaigns"
-      className="section-space bg-dark-800/30 relative overflow-hidden"
+      className="section-space bg-white relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
@@ -71,9 +71,9 @@ export default function BulkCampaigns() {
             <div className="grid gap-3 mb-8">
               {features.map((f, i) => (
                 <div key={i} className="flex items-start gap-2.5">
-                  <CheckCircle className="w-5 h-5 text-green-400 flex-shrink-0 mt-0.5" />
+                  <CheckCircle className="w-5 h-5 text-leaf flex-shrink-0 mt-0.5" />
 
-                  <span className="text-gray-300 text-sm">
+                  <span className="text-muted text-sm">
                     {f}
                   </span>
                 </div>
@@ -99,16 +99,16 @@ export default function BulkCampaigns() {
 
           {/* Right - Campaign dashboard mockup */}
           <div className="relative">
-            <div className="bg-dark-700 border border-white/10 rounded-2xl overflow-hidden">
+            <div className="bg-white border border-line rounded-2xl overflow-hidden">
 
               {/* Header */}
-              <div className="bg-dark-600 border-b border-white/5 px-5 py-4 flex flex-wrap gap-3 items-center justify-between">
+              <div className="bg-white border-b border-line px-5 py-4 flex flex-wrap gap-3 items-center justify-between">
                 <div>
-                  <div className="text-white font-semibold text-sm">
+                  <div className="text-forest font-semibold text-sm">
                     Diwali Sale Campaign 🪔
                   </div>
 
-                  <div className="text-gray-500 text-xs mt-0.5">
+                  <div className="text-muted text-xs mt-0.5">
                     Sent: Nov 12, 2024 · 10:00 AM
                   </div>
                 </div>
@@ -116,7 +116,7 @@ export default function BulkCampaigns() {
                 <div className="flex items-center gap-1.5 bg-green-500/10 border border-green-500/20 px-3 py-1.5 rounded-full">
                   <div className="w-1.5 h-1.5 rounded-full bg-green-400"></div>
 
-                  <span className="text-green-400 text-xs font-medium">
+                  <span className="text-leaf text-xs font-medium">
                     Completed
                   </span>
                 </div>
@@ -127,19 +127,19 @@ export default function BulkCampaigns() {
                 {campaignStats.map((stat, i) => (
                   <div
                     key={i}
-                    className="bg-dark-600/50 border border-white/5 rounded-xl p-4"
+                    className="bg-white border border-line rounded-xl p-4"
                   >
                     <div className="flex items-center gap-2 mb-2">
                       <stat.icon
                         className={`w-4 h-4 ${stat.color}`}
                       />
 
-                      <span className="text-xs text-gray-500">
+                      <span className="text-xs text-muted">
                         {stat.label}
                       </span>
                     </div>
 
-                    <div className="text-white font-bold text-xl">
+                    <div className="text-forest font-bold text-xl">
                       {stat.value}
                     </div>
 
@@ -159,45 +159,45 @@ export default function BulkCampaigns() {
 
                 {/* Delivery Rate */}
                 <div>
-                  <div className="flex justify-between text-xs text-gray-500 mb-1.5">
+                  <div className="flex justify-between text-xs text-muted mb-1.5">
                     <span>Delivery Rate</span>
 
-                    <span className="text-green-400">
+                    <span className="text-leaf">
                       98.5%
                     </span>
                   </div>
 
-                  <div className="h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-white rounded-full overflow-hidden">
                     <div className="h-full w-[98.5%] bg-gradient-to-r from-green-500 to-emerald-400 rounded-full"></div>
                   </div>
                 </div>
 
                 {/* Read Rate */}
                 <div>
-                  <div className="flex justify-between text-xs text-gray-500 mb-1.5">
+                  <div className="flex justify-between text-xs text-muted mb-1.5">
                     <span>Read Rate</span>
 
-                    <span className="text-blue-400">
+                    <span className="text-blue-700">
                       78.3%
                     </span>
                   </div>
 
-                  <div className="h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-white rounded-full overflow-hidden">
                     <div className="h-full w-[78.3%] bg-gradient-to-r from-blue-500 to-cyan-400 rounded-full"></div>
                   </div>
                 </div>
 
                 {/* Click Rate */}
                 <div>
-                  <div className="flex justify-between text-xs text-gray-500 mb-1.5">
+                  <div className="flex justify-between text-xs text-muted mb-1.5">
                     <span>Click Rate</span>
 
-                    <span className="text-purple-400">
+                    <span className="text-purple-700">
                       38.0%
                     </span>
                   </div>
 
-                  <div className="h-1.5 bg-dark-600 rounded-full overflow-hidden">
+                  <div className="h-1.5 bg-white rounded-full overflow-hidden">
                     <div className="h-full w-[38%] bg-gradient-to-r from-purple-500 to-violet-400 rounded-full"></div>
                   </div>
                 </div>
@@ -218,7 +218,7 @@ export default function BulkCampaigns() {
                 gap-3
                 rounded-2xl
                 border
-                border-white/10
+                border-line
                 px-4
                 py-5
                 sm:mt-6
@@ -239,7 +239,7 @@ export default function BulkCampaigns() {
                   text-4xl
                   font-bold
                   leading-none
-                  text-green-400
+                  text-leaf
                   transition-[text-shadow]
                   duration-[250ms]
                   group-hover:[text-shadow:0_0_12px_rgba(74,222,128,0.22)]
@@ -253,12 +253,12 @@ export default function BulkCampaigns() {
               </strong>
 
               {/* Vertical Divider and Text */}
-              <div className="min-w-0 border-l border-slate-700 pl-3 sm:pl-5">
-                <h3 className="text-base font-semibold text-white sm:text-lg">
+              <div className="min-w-0 border-l border-line pl-3 sm:pl-5">
+                <h3 className="text-base font-semibold text-forest sm:text-lg">
                   Higher Open Rate
                 </h3>
 
-                <p className="text-sm leading-5 text-slate-400">
+                <p className="text-sm leading-5 text-muted">
                   Compared to email marketing
                 </p>
               </div>
