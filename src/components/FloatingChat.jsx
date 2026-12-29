@@ -15,7 +15,7 @@ export default function FloatingChat() {
         <aside
           id="support-chat"
           aria-label="InstaChat support"
-          className="w-[min(21rem,calc(100vw-24px))] max-h-[calc(100dvh-150px)] overflow-auto rounded-2xl border border-line bg-white p-4 shadow-xl"
+          className="w-[min(21rem,calc(100vw-24px))] overflow-auto rounded-2xl border border-line bg-white p-4 shadow-xl"
         >
           <div className="flex items-center justify-between">
             <strong>InstaChat support</strong>

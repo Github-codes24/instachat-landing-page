@@ -7,9 +7,11 @@
    refs/heads/prajakta in the panel repository before updating the pin.
 2. The build uses SSH even for a public repository. In Netlify, open Project
    configuration > Developer settings > Continuous deployment > Deploy key.
-   Generate a public key and add it to the panel GitHub repository under
-   Settings > Deploy keys with write access disabled. Keep the private key
-   in Netlify. Only allow trusted builds to access private sources.
+   Generate a read-only deploy key and add its public key to the panel GitHub
+   repository under Settings > Deploy keys. Set its private key as
+   `SSH_PRIVATE_KEY` in Netlify. The build script loads that key and verifies
+   GitHub using the host keys published by GitHub's API over HTTPS. Only allow
+   trusted builds to access private sources.
    Never put credentials in repository URLs, files or VITE_* variables.
 3. Check the Builds scope for both Production and Deploy Previews.
 
