@@ -7,7 +7,7 @@ const testimonials = [
     avatar: 'PS',
     avatarColor: 'from-pink-500 to-rose-500',
     rating: 5,
-    text: 'Digitpic transformed our customer support completely. Our response time dropped from 6 hours to under 2 minutes. Sales went up 40% in the first month alone!',
+    text: 'InstaChat transformed our customer support completely. Our response time dropped from 6 hours to under 2 minutes. Sales went up 40% in the first month alone!',
     metric: '+40% Sales',
     metricColor: 'text-leaf',
   },
@@ -47,7 +47,7 @@ const testimonials = [
     avatar: 'NK',
     avatarColor: 'from-yellow-500 to-orange-500',
     rating: 5,
-    text: 'As a traditional business, I was skeptical. But within 2 weeks, Digitpic helped us generate ₹8 lakhs in sales just from WhatsApp campaigns. Worth every rupee!',
+    text: 'As a traditional business, I was skeptical. But within 2 weeks, InstaChat helped us generate ₹8 lakhs in sales just from WhatsApp campaigns. Worth every rupee!',
     metric: '₹8L Revenue',
     metricColor: 'text-yellow-700',
   },
@@ -57,7 +57,7 @@ const testimonials = [
     avatar: 'SP',
     avatarColor: 'from-teal-500 to-green-500',
     rating: 5,
-    text: 'Student enrollment increased by 3x since we started using Digitpic. The drip campaign feature helps us nurture leads automatically until they convert.',
+    text: 'Student enrollment increased by 3x since we started using InstaChat. The drip campaign feature helps us nurture leads automatically until they convert.',
     metric: '3x Enrollments',
     metricColor: 'text-teal-700',
   },
@@ -67,7 +67,7 @@ export default function Testimonials() {
   return (
     <section className="section-space relative overflow-hidden">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container">
         {/* Header */}
         <div className="text-center mb-10">
           <div className="section-tag mb-5 mx-auto w-fit">
@@ -79,7 +79,7 @@ export default function Testimonials() {
             <span className="gradient-text">50,000+ Businesses</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            See how businesses across India are growing faster with Digitpic.
+            See how businesses across India are growing faster with InstaChat.
           </p>
         </div>
 

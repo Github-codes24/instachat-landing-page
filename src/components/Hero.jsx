@@ -10,8 +10,8 @@ const badges = [
 export default function Hero({ onOpenEnquiry }) {
   return (
     <section className="hero">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-        <div className="hero-layout grid lg:grid-cols-2 gap-10 items-center">
+      <div className="relative z-10 container w-full">
+        <div className="hero-layout grid lg:grid-cols-2 gap-10 items-center lg:items-start">
           {/* Left Content */}
           <div className="text-center lg:text-left">
             {/* Badge */}
@@ -87,7 +87,7 @@ export default function Hero({ onOpenEnquiry }) {
                     <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center text-xs text-leaf flex-shrink-0 mt-1">D</div>
                     <div>
                       <div className="bg-white border border-line text-forest text-sm px-3.5 py-2.5 rounded-2xl rounded-tl-sm">
-                        👋 Hi! Welcome to Digitpic. How can I help you today?
+                        👋 Hi! Welcome to InstaChat. How can I help you today?
                       </div>
                       <div className="text-xs text-muted mt-1 ml-1">10:24 AM ✓✓</div>
                     </div>

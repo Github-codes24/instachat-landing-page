@@ -1,5 +1,5 @@
 import BrandLogo from './BrandLogo'
-import { Twitter, Linkedin, Instagram, Youtube, ArrowRight } from 'lucide-react'
+import { Facebook, Twitter, Linkedin, Instagram, Youtube, ArrowRight } from 'lucide-react'
 
 const footerLinks = {
   Product: ['AI Chatbot', 'Bulk Campaigns', 'Lead Management', 'Team Inbox', 'Automation', 'Analytics', 'Integrations', 'WhatsApp API'],
@@ -9,6 +9,7 @@ const footerLinks = {
 }
 
 const socials = [
+  { icon: Facebook, href: '#', label: 'Facebook' },
   { icon: Twitter, href: '#', label: 'Twitter' },
   { icon: Linkedin, href: '#', label: 'LinkedIn' },
   { icon: Instagram, href: '#', label: 'Instagram' },
@@ -20,10 +21,10 @@ export default function Footer() {
     <footer className="border-t border-line">
       {/* Newsletter Strip */}
       <div className="bg-white border-b border-line py-4">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="container">
           <div className="flex flex-col lg:flex-row items-center justify-between gap-3">
             <div>
-              <h2 className="text-forest font-semibold text-lg">Stay updated with Digitpic</h2>
+              <h2 className="text-forest font-semibold text-lg">Stay updated with InstaChat</h2>
               <p className="text-muted text-sm mt-1">Get tips, feature updates, and growth strategies in your inbox.</p>
             </div>
             <div className="flex flex-col min-[375px]:flex-row gap-2 w-full lg:w-auto">
@@ -41,7 +42,7 @@ export default function Footer() {
       </div>
 
       {/* Main Footer */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 lg:py-7">
+      <div className="container py-5 lg:py-7">
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-x-4 gap-y-4 sm:gap-x-6 xl:gap-x-8">
           {/* Brand Column */}
           <div className="col-span-2">
@@ -97,9 +98,9 @@ export default function Footer() {
 
       {/* Bottom Bar */}
       <div className="border-t border-line py-3">
-        <div className="max-w-7xl mx-auto pl-4 sm:pl-6 lg:pl-8 pr-16 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1">
+        <div className="container pr-16 sm:pr-20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-1">
           <p className="text-muted text-sm">
-            © {new Date().getFullYear()} InstaChat Technologies Pvt. Ltd. All rights reserved.
+            © {new Date().getFullYear()} Talentries Technokrate Pvt Ltd. All rights reserved.
           </p>
           <div className="flex shrink-0 items-center gap-2 text-muted text-sm">
             <span>Made with</span>

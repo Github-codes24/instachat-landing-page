@@ -1,4 +1,5 @@
-import { Bot, CheckCircle, Sparkles } from 'lucide-react'
+import { useEffect, useRef, useState } from 'react'
+import { Bot, CheckCircle, RotateCcw, Sparkles } from 'lucide-react'
 
 const capabilities = [
   'Answer FAQs instantly, 24/7',
@@ -11,18 +12,80 @@ const capabilities = [
   'Seamless human handoff',
 ]
 
-const chatFlow = [
-  { from: 'bot', msg: '👋 Hi! Welcome to StyleZone. How can I help you?', time: '2:30 PM' },
-  { from: 'user', msg: 'Do you have red sneakers in size 10?', time: '2:30 PM' },
-  { from: 'bot', msg: '✅ Yes! We have 3 styles in size 10. Let me show you...', time: '2:31 PM', typing: false },
-  { from: 'bot', msg: '🛍️ Nike Air Max — ₹7,499\n👟 Adidas Ultraboost — ₹8,999\n⚡ Puma RS-X — ₹5,499\n\nWhich would you like to know more about?', time: '2:31 PM' },
+const initialChatFlow = [
+  { from: 'bot', msg: '👋 Hi! Welcome to InstaChat. How can I help your business today?', time: '2:30 PM' },
+  { from: 'user', msg: 'How can I automate WhatsApp support & bulk campaigns?', time: '2:30 PM' },
+  { from: 'bot', msg: '✅ With InstaChat, you get official WhatsApp Business API + 24/7 AI Chatbot!', time: '2:31 PM' },
+  { from: 'bot', msg: '🤖 AI Chatbot — Instant 24/7 replies\n📢 Bulk Campaigns — Personalized broadcasts\n📊 Lead CRM — Track & convert leads\n\nWhat would you like to explore?', time: '2:31 PM' },
 ]
 
-export default function ChatbotSection() {
+const QUICK_REPLIES = {
+  'What are the plans?':
+    '💎 Plans start at ₹999/mo (Starter), ₹2,499/mo (Growth), and custom Enterprise. Yearly billing saves 20%!',
+  'How does AI Chatbot work?':
+    '🤖 Our AI Chatbot answers FAQs 24/7, qualifies leads automatically, books demos, and hands off to your team anytime.',
+  'Can I send Bulk Messages?':
+    '📢 Yes! Send Meta-approved template campaigns to thousands of opted-in contacts with high delivery & live analytics.',
+}
+
+function getDemoBotReply(text) {
+  const q = text.toLowerCase()
+  if (q.includes('plan') || q.includes('price') || q.includes('cost') || q.includes('rate')) {
+    return QUICK_REPLIES['What are the plans?']
+  }
+  if (q.includes('bot') || q.includes('ai') || q.includes('auto')) {
+    return QUICK_REPLIES['How does AI Chatbot work?']
+  }
+  if (q.includes('bulk') || q.includes('campaign') || q.includes('broadcast') || q.includes('message')) {
+    return QUICK_REPLIES['Can I send Bulk Messages?']
+  }
+  if (q.includes('api') || q.includes('meta') || q.includes('official') || q.includes('number')) {
+    return '✅ InstaChat uses the official Meta WhatsApp Business Cloud API — safe, verified, and works with your business number.'
+  }
+  if (q.includes('demo') || q.includes('trial') || q.includes('free') || q.includes('start')) {
+    return '🎉 You can start with a 14-day free trial! Click "Try AI Chatbot Free" on the right to book your setup.'
+  }
+  return '🤖 Great question! InstaChat helps you automate WhatsApp replies, run bulk campaigns, and manage leads. Try a question above or click "Try AI Chatbot Free"!'
+}
+
+function formatNow() {
+  return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+}
+
+export default function ChatbotSection({ onOpenEnquiry }) {
+  const [messages, setMessages] = useState(initialChatFlow)
+  const [draft, setDraft] = useState('')
+  const feedRef = useRef(null)
+  const hasCustomMessages = messages.length > initialChatFlow.length
+
+  useEffect(() => {
+    if (!feedRef.current || !hasCustomMessages) return
+    feedRef.current.scrollTop = feedRef.current.scrollHeight
+  }, [messages, hasCustomMessages])
+
+  function sendDemoMessage(rawText) {
+    const text = rawText.trim()
+    if (!text) return
+    const now = formatNow()
+    const reply = getDemoBotReply(text)
+    setMessages((prev) => [
+      ...prev,
+      { from: 'user', msg: text, time: now },
+      { from: 'bot', msg: reply, time: now },
+    ])
+  }
+
+  function handleSubmit(event) {
+    event.preventDefault()
+    if (!draft.trim()) return
+    sendDemoMessage(draft)
+    setDraft('')
+  }
+
   return (
     <section id="chatbot" className="section-space relative overflow-hidden">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           {/* Left - Chat mockup */}
           <div className="preview order-2 lg:order-1 mx-auto">
@@ -36,14 +99,26 @@ export default function ChatbotSection() {
                   <div className="text-forest font-semibold text-sm">InstaChat AI Assistant</div>
                   <div className="text-leaf text-xs">AI-Powered · Always On</div>
                 </div>
-                <div className="ml-auto">
+                <div className="ml-auto flex items-center gap-2">
+                  {hasCustomMessages && (
+                    <button
+                      type="button"
+                      onClick={() => setMessages(initialChatFlow)}
+                      title="Reset demo chat"
+                      aria-label="Reset demo chat"
+                      className="min-h-0 inline-flex items-center gap-1 rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-semibold text-forest hover:bg-white transition"
+                    >
+                      <RotateCcw className="w-3 h-3" />
+                      Reset
+                    </button>
+                  )}
                   <Sparkles className="w-5 h-5 text-leaf" />
                 </div>
               </div>
 
               {/* Messages */}
-              <div className="p-4 space-y-3 bg-white min-h-72">
-                {chatFlow.map((msg, i) => (
+              <div ref={feedRef} className="p-4 space-y-3 bg-white min-h-72 max-h-80 overflow-y-auto">
+                {messages.map((msg, i) => (
                   <div key={i} className={`flex ${msg.from === 'user' ? 'justify-end' : 'gap-2'}`}>
                     {msg.from === 'bot' && (
                       <div className="w-7 h-7 rounded-full bg-green-500/20 border border-green-500/30 flex items-center justify-center flex-shrink-0 mt-1">
@@ -67,25 +142,43 @@ export default function ChatbotSection() {
 
                 {/* Quick replies */}
                 <div className="flex flex-wrap gap-2 pl-9">
-                  {['Nike Air Max', 'Adidas Ultraboost', 'All Sneakers'].map(opt => (
-                    <span key={opt} className="text-xs border border-green-500/40 text-leaf px-2.5 py-1 rounded-full hover:bg-green-500/10 transition-colors">
+                  {Object.keys(QUICK_REPLIES).map((opt) => (
+                    <button
+                      key={opt}
+                      type="button"
+                      onClick={() => sendDemoMessage(opt)}
+                      className="min-h-0 text-xs border border-green-500/40 text-leaf px-2.5 py-1 rounded-full hover:bg-green-500/10 transition-colors cursor-pointer"
+                    >
                       {opt}
-                    </span>
+                    </button>
                   ))}
                 </div>
               </div>
 
               {/* Input */}
-              <div className="bg-white border-t border-line px-3 py-2.5 flex items-center gap-2">
-                <div className="flex-1 bg-white border border-line rounded-full px-4 py-2 text-sm text-muted">
-                  Reply...
-                </div>
-                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center hover:scale-105 transition-transform">
+              <form
+                onSubmit={handleSubmit}
+                className="bg-white border-t border-line px-3 py-2.5 flex items-center gap-2"
+              >
+                <input
+                  type="text"
+                  aria-label="Demo reply message"
+                  value={draft}
+                  onChange={(e) => setDraft(e.target.value)}
+                  placeholder="Reply..."
+                  className="min-h-0 flex-1 bg-white border border-line rounded-full px-4 py-2 text-sm text-forest outline-none focus:border-green-500/50"
+                />
+                <button
+                  type="submit"
+                  aria-label="Send demo reply"
+                  disabled={!draft.trim()}
+                  className="min-h-0 w-9 h-9 rounded-full bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center hover:scale-105 transition-transform disabled:opacity-50"
+                >
                   <svg className="w-4 h-4 text-white ml-0.5" fill="currentColor" viewBox="0 0 24 24">
                     <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
                   </svg>
-                </div>
-              </div>
+                </button>
+              </form>
             </div>
 
             {/* Stats floating */}
@@ -123,9 +216,13 @@ export default function ChatbotSection() {
               ))}
             </div>
 
-            <a href="#" className="btn-primary inline-flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onOpenEnquiry?.('AI Chatbot')}
+              className="btn-primary inline-flex items-center gap-2"
+            >
               Try AI Chatbot Free
-            </a>
+            </button>
           </div>
         </div>
       </div>

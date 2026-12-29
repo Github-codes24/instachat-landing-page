@@ -3,20 +3,20 @@ import { ChevronDown, HelpCircle } from 'lucide-react'
 
 const faqs = [
   {
-    q: 'What is Digitpic and how does it work?',
-    a: 'Digitpic is an official WhatsApp Business API platform that lets you send messages at scale, build AI chatbots, automate follow-ups, and manage leads — all from one dashboard. You connect your WhatsApp Business number, set up your bot or campaigns, and start communicating with customers instantly.',
+    q: 'What is InstaChat and how does it work?',
+    a: 'InstaChat is an official WhatsApp Business API platform that lets you send messages at scale, build AI chatbots, automate follow-ups, and manage leads — all from one dashboard. You connect your WhatsApp Business number, set up your bot or campaigns, and start communicating with customers instantly.',
   },
   {
     q: 'Is this the official WhatsApp Business API?',
-    a: 'Yes! Digitpic is an official Meta Business Partner and uses the WhatsApp Business API (Cloud API). This means your account is fully compliant, messages are delivered reliably, and there\'s no risk of being banned for bulk messaging through unauthorized methods.',
+    a: 'Yes! InstaChat is an official Meta Business Partner and uses the WhatsApp Business API (Cloud API). This means your account is fully compliant, messages are delivered reliably, and there\'s no risk of being banned for bulk messaging through unauthorized methods.',
   },
   {
     q: 'Can I use my existing WhatsApp number?',
-    a: 'Yes, you can connect your existing WhatsApp Business number to Digitpic. However, please note that once a number is linked to the WhatsApp Business API, it can no longer be used on the regular WhatsApp Business app on your phone. We\'ll guide you through the migration process.',
+    a: 'Yes, you can connect your existing WhatsApp Business number to InstaChat. However, please note that once a number is linked to the WhatsApp Business API, it can no longer be used on the regular WhatsApp Business app on your phone. We\'ll guide you through the migration process.',
   },
   {
     q: 'Are there any additional charges beyond the subscription?',
-    a: 'WhatsApp charges a small per-conversation fee based on Meta\'s official pricing. These are separate from your Digitpic subscription and vary by country and conversation type (marketing, utility, service). We provide full transparency on these charges in your dashboard.',
+    a: 'WhatsApp charges a small per-conversation fee based on Meta\'s official pricing. These are separate from your InstaChat subscription and vary by country and conversation type (marketing, utility, service). We provide full transparency on these charges in your dashboard.',
   },
   {
     q: 'How long does it take to get started?',
@@ -24,14 +24,14 @@ const faqs = [
   },
   {
     q: 'Do I need any technical knowledge or coding skills?',
-    a: 'Not at all! Digitpic is built for non-technical users. Our visual flow builder, templates, and guided setup make it easy for anyone to create chatbots, campaigns, and automation — no coding required. If you do want to use our API, we have full developer documentation.',
+    a: 'Not at all! InstaChat is built for non-technical users. Our visual flow builder, templates, and guided setup make it easy for anyone to create chatbots, campaigns, and automation — no coding required. If you do want to use our API, we have full developer documentation.',
   },
   {
     q: 'What happens if I exceed my message limit?',
     a: 'We\'ll notify you when you\'re approaching your plan\'s message limit. You can either upgrade to a higher plan or purchase a top-up pack. We won\'t cut off your service without warning — we\'ll always give you time to decide.',
   },
   {
-    q: 'Is my data secure with Digitpic?',
+    q: 'Is my data secure with InstaChat?',
     a: 'Absolutely. We take data security very seriously. All data is encrypted in transit and at rest. We are GDPR-compliant and follow Meta\'s data policies. Your customer data is never sold or shared with third parties. We also offer data export at any time.',
   },
 ]
@@ -40,9 +40,9 @@ export default function FAQ() {
   const [openIndex, setOpenIndex] = useState(null)
 
   return (
-    <section className="section-space bg-white relative overflow-hidden">
+    <section id="faq" className="section-space bg-white relative overflow-hidden">
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container max-w-4xl">
         {/* Header */}
         <div className="text-center mb-14">
           <div className="section-tag mb-5 mx-auto w-fit">
@@ -54,7 +54,7 @@ export default function FAQ() {
             <span className="gradient-text">Questions</span>
           </h2>
           <p className="section-subtitle mx-auto">
-            Everything you need to know about Digitpic. Can't find the answer?{' '}
+            Everything you need to know about InstaChat. Can't find the answer?{' '}
             <a href="#" className="text-leaf hover:underline">Chat with us on WhatsApp.</a>
           </p>
         </div>

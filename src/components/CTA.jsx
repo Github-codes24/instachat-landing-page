@@ -13,11 +13,11 @@ export default function CTA({ onOpenEnquiry }) {
       {/* BG */}
       <div className="absolute inset-0 closing-wash" />
 
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div className="relative z-10 container max-w-5xl text-center">
         {/* Badge */}
         <div className="inline-flex items-center gap-2 bg-green-500/15 border border-green-500/30 text-leaf text-sm font-medium px-5 py-2.5 rounded-full mb-8 mx-auto">
           <Sparkles className="w-4 h-4" />
-          Join 50,000+ businesses already growing with Digitpic
+          Join 50,000+ businesses already growing with InstaChat
         </div>
 
         {/* Headline */}

@@ -10,6 +10,9 @@ const INITIAL_MESSAGES = [
   },
 ]
 
+const DEFAULT_WHATSAPP_MESSAGE =
+  'Hello InstaChat Team, I would like to know more about your WhatsApp Business API plans and solutions.'
+
 export default function FloatingChat() {
   const [draft, setDraft] = useState('')
   const [open, setOpen] = useState(false)
@@ -142,10 +145,10 @@ export default function FloatingChat() {
       </button>
       <a
         href={
-          open && draft.trim()
-            ? 'https://wa.me/919999999999?text=' +
-              encodeURIComponent(draft.trim())
-            : 'https://wa.me/919999999999'
+          'https://wa.me/918381009662?text=' +
+          encodeURIComponent(
+            open && draft.trim() ? draft.trim() : DEFAULT_WHATSAPP_MESSAGE
+          )
         }
         target="_blank"
         rel="noopener noreferrer"

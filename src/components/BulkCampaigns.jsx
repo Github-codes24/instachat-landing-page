@@ -45,7 +45,7 @@ export default function BulkCampaigns() {
       id="campaigns"
       className="section-space bg-white relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
 
           {/* Left - Content */}

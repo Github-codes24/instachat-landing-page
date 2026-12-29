@@ -72,13 +72,29 @@ const plans = [
   },
 ]
 
+const VOLUME_PRESETS = [
+  { label: '5K', value: 5000 },
+  { label: '15K', value: 15000 },
+  { label: '25K', value: 25000 },
+  { label: '50K', value: 50000 },
+  { label: '100K+', value: 100000 },
+]
+
+function getRecommendedPlanName(volume) {
+  if (volume <= 5000) return 'Starter'
+  if (volume <= 25000) return 'Growth'
+  return 'Enterprise'
+}
+
 export default function Pricing({ onOpenEnquiry }) {
   const [isYearly, setIsYearly] = useState(false)
+  const [monthlyMessages, setMonthlyMessages] = useState(15000)
+  const recommendedPlan = getRecommendedPlanName(monthlyMessages)
 
   return (
     <section id="pricing" className="section-space bg-white relative overflow-hidden">
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container">
         {/* Header */}
         <div className="text-center mb-14">
           <div className="section-tag mb-5 mx-auto w-fit">
@@ -113,20 +129,89 @@ export default function Pricing({ onOpenEnquiry }) {
               <span className="bg-cream text-forest text-xs px-2 py-0.5 rounded-full font-semibold">-20%</span>
             </button>
           </div>
+
+          {/* Monthly Message Volume Recommender */}
+          <div className="mt-8 mx-auto max-w-2xl rounded-2xl border border-line bg-cream/70 p-5 text-left">
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <div>
+                <label
+                  htmlFor="monthly-messages-slider"
+                  className="text-sm font-semibold text-forest"
+                >
+                  Monthly Messages Volume
+                </label>
+                <p className="text-xs text-muted">
+                  Slide to see which plan fits your monthly broadcast & chat volume
+                </p>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="rounded-full bg-white border border-line px-3 py-1 text-xs font-bold text-forest">
+                  {monthlyMessages >= 100000
+                    ? '100,000+ msgs/mo'
+                    : `${monthlyMessages.toLocaleString()} msgs/mo`}
+                </span>
+                <span className="rounded-full bg-green-500/15 border border-green-500/30 px-3 py-1 text-xs font-bold text-leaf">
+                  Recommended: {recommendedPlan}
+                </span>
+              </div>
+            </div>
+
+            <input
+              id="monthly-messages-slider"
+              type="range"
+              min={1000}
+              max={100000}
+              step={1000}
+              value={monthlyMessages}
+              onChange={(e) => setMonthlyMessages(Number(e.target.value))}
+              className="w-full accent-green-600 cursor-pointer min-h-0 h-2"
+            />
+
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+              <div className="flex flex-wrap gap-1.5">
+                {VOLUME_PRESETS.map((preset) => (
+                  <button
+                    key={preset.label}
+                    type="button"
+                    onClick={() => setMonthlyMessages(preset.value)}
+                    className={`min-h-0 px-2.5 py-1 rounded-full text-xs font-semibold border transition ${
+                      monthlyMessages === preset.value
+                        ? 'bg-green-600 border-green-600 text-white'
+                        : 'bg-white border-line text-muted hover:text-forest'
+                    }`}
+                  >
+                    {preset.label}
+                  </button>
+                ))}
+              </div>
+              <span className="text-[11px] text-muted">
+                1K – 100K+ messages / month
+              </span>
+            </div>
+          </div>
         </div>
 
         {/* Plans */}
         <div className="plans grid lg:grid-cols-3 gap-8 lg:gap-5">
-          {plans.map((plan, i) => (
+          {plans.map((plan, i) => {
+            const isRecommended = plan.name === recommendedPlan
+            const badgeText = isRecommended
+              ? 'Recommended for You'
+              : plan.badge
+            return (
             <div
               key={i}
-              className={`relative border ${plan.color} rounded-2xl p-7 transition-all duration-300 ${plan.badge ? 'bg-gradient-to-b from-green-500/5 to-white' : 'bg-white'}`}
+              className={`relative border rounded-2xl p-7 transition-all duration-300 ${
+                isRecommended
+                  ? 'border-green-500 ring-2 ring-green-500/40 shadow-lg bg-gradient-to-b from-green-500/10 to-white'
+                  : `${plan.color} bg-white`
+              }`}
             >
-              {plan.badge && (
+              {badgeText && (
                 <div className="absolute -top-4 left-1/2 -translate-x-1/2">
-                  <div className="flex items-center gap-1.5 whitespace-nowrap bg-green-500 text-forest text-xs font-bold px-4 py-1.5 rounded-full">
+                  <div className="flex items-center gap-1.5 whitespace-nowrap bg-green-500 text-forest text-xs font-bold px-4 py-1.5 rounded-full shadow-sm">
                     <Star className="w-3.5 h-3.5" />
-                    {plan.badge}
+                    {badgeText}
                   </div>
                 </div>
               )}
@@ -182,7 +267,8 @@ export default function Pricing({ onOpenEnquiry }) {
                 ))}
               </div>
             </div>
-          ))}
+            )
+          })}
         </div>
 
         {/* Bottom Note */}

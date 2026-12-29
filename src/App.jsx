@@ -67,7 +67,7 @@ export default function App() {
       <TrustedBy />
       <Features />
       <HowItWorks />
-      <ChatbotSection />
+      <ChatbotSection onOpenEnquiry={handleOpenEnquiry} />
       <BulkCampaigns />
       <Integrations />
       <Pricing onOpenEnquiry={handleOpenEnquiry} />

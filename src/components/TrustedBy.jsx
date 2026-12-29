@@ -8,18 +8,11 @@ const stats = [
 ]
 
 const brands = [
-  { name: 'Shopify', logo: '🛒' },
-  { name: 'Razorpay', logo: '💳' },
-  { name: 'Flipkart', logo: '🛍️' },
-  { name: 'Myntra', logo: '👗' },
-  { name: 'Nykaa', logo: '💄' },
-  { name: 'Meesho', logo: '📦' },
-  { name: 'BigBasket', logo: '🥬' },
-  { name: 'Swiggy', logo: '🍕' },
-  { name: 'OYO', logo: '🏨' },
-  { name: 'Lenskart', logo: '👓' },
-  { name: 'Mamaearth', logo: '🌿' },
-  { name: 'boAt', logo: '🎧' },
+  { name: 'Technokrate Hire', logo: '💼' },
+  { name: 'Local Trade Street', logo: '🏪' },
+  { name: 'Shop Now 4U', logo: '🛍️' },
+  { name: 'Sahaya One', logo: '🤝' },
+  { name: 'Risto Ki Door', logo: '🚪' },
 ]
 
 export default function TrustedBy() {
@@ -44,7 +37,7 @@ export default function TrustedBy() {
       aria-labelledby="trusted-title"
       className="py-10 border-y border-line bg-white"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="container">
 
         <div className="brand-strip">
           {/* Section Heading */}
