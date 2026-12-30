@@ -1,4 +1,3 @@
-import { useVendorSession } from '../services/useVendorSession'
 import LoginModal from './LoginModal'
 import BrandLogo from './BrandLogo'
 import { NAV_ITEMS } from '../data/navMegaMenu'
@@ -10,7 +9,6 @@ const panel = (import.meta.env.VITE_VENDOR_PANEL_URL || '')
   .replace(/\/+$/, '')
 
 export default function Navbar({ onOpenEnquiry }) {
-  const { status, login } = useVendorSession()
   const [authOpen, setAuthOpen] = useState(false)
   const [mobile, setMobile] = useState(false)
   const [product, setProduct] = useState(false)
@@ -215,31 +213,17 @@ export default function Navbar({ onOpenEnquiry }) {
               </div>
             ))}
 
-            {status === 'checking' ? (
-              <span role="status" className="ml-auto">
-                <span className="sr-only">Verifying session</span>
-              </span>
-            ) : status === 'authenticated' ? (
-              <a
-                className="btn-secondary"
-                href={panel + '/dashboard'}
-                onClick={close}
-              >
-                Dashboard
-              </a>
-            ) : (
-              <button
-                className="btn-secondary"
-                aria-haspopup="dialog"
-                onClick={() => {
-                  if (mobile) document.getElementById('menu-toggle')?.focus()
-                  close()
-                  setAuthOpen(true)
-                }}
-              >
-                Login / Signup
-              </button>
-            )}
+            <button
+              className="btn-secondary"
+              aria-haspopup="dialog"
+              onClick={() => {
+                if (mobile) document.getElementById('menu-toggle')?.focus()
+                close()
+                setAuthOpen(true)
+              }}
+            >
+              Sign Up
+            </button>
             <button
               className="btn-primary"
               onClick={() => {
@@ -389,7 +373,6 @@ export default function Navbar({ onOpenEnquiry }) {
       {authOpen && (
         <LoginModal
           panel={panel}
-          onLogin={login}
           onClose={() => setAuthOpen(false)}
         />
       )}
