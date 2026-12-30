@@ -237,7 +237,7 @@ export default function Navbar({ onOpenEnquiry }) {
                   setAuthOpen(true)
                 }}
               >
-                Login / Signup
+                Login / Signuppp
               </button>
             )}
             <button
