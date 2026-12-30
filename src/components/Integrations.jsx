@@ -4,15 +4,10 @@ const integrations = [
   { name: 'Shopify', emoji: '🛒', category: 'E-Commerce', color: 'from-green-600 to-green-700' },
   { name: 'WooCommerce', emoji: '🏪', category: 'E-Commerce', color: 'from-purple-600 to-violet-700' },
   { name: 'Razorpay', emoji: '💳', category: 'Payments', color: 'from-blue-600 to-blue-700' },
-  { name: 'Paytm', emoji: '📱', category: 'Payments', color: 'from-indigo-600 to-indigo-700' },
-  { name: 'Hubspot', emoji: '🧲', category: 'CRM', color: 'from-orange-600 to-red-600' },
-  { name: 'Salesforce', emoji: '☁️', category: 'CRM', color: 'from-sky-600 to-blue-700' },
-  { name: 'Zapier', emoji: '⚡', category: 'Automation', color: 'from-orange-500 to-orange-600' },
-  { name: 'Make', emoji: '🔗', category: 'Automation', color: 'from-violet-600 to-purple-700' },
-  { name: 'Pabbly', emoji: '🔄', category: 'Automation', color: 'from-teal-600 to-teal-700' },
   { name: 'Google Sheets', emoji: '📊', category: 'Productivity', color: 'from-green-700 to-emerald-700' },
-  { name: 'Calendly', emoji: '📅', category: 'Scheduling', color: 'from-blue-500 to-cyan-600' },
-  { name: 'Shiprocket', emoji: '🚀', category: 'Logistics', color: 'from-red-600 to-orange-600' },
+  { name: 'Instagram', emoji: '📸', category: 'Social', color: 'from-pink-500 to-rose-600' },
+  { name: 'Facebook', emoji: '📘', category: 'Social', color: 'from-blue-600 to-indigo-700' },
+  { name: 'WhatsApp', emoji: '💬', category: 'Messaging', color: 'from-emerald-500 to-green-600' },
 ]
 
 export default function Integrations() {
@@ -37,7 +32,7 @@ export default function Integrations() {
         </div>
 
         {/* Integration Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-6 gap-3 mb-10">
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-10">
           {integrations.map((integration, i) => (
             <div
               key={i}
