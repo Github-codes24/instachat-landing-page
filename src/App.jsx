@@ -14,6 +14,14 @@ import FAQ from './components/FAQ'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
 import EnquiryModal from './components/EnquiryModal'
+import LegalDocumentPage from './components/LegalDocumentPage'
+
+function getLegalDocKey(pathname) {
+  const clean = (pathname || '/').replace(/\/+$/, '') || '/'
+  if (clean === '/terms-of-service') return 'terms'
+  if (clean === '/privacy-policy') return 'privacy'
+  return null
+}
 
 // Touch browsers can defer :active until release. Keep feedback on the
 // touched element until the gesture ends or becomes a scroll.
@@ -49,6 +57,25 @@ export default function App() {
 
   const [enquiryModalOpen, setEnquiryModalOpen] = useState(false)
   const [selectedPlan, setSelectedPlan] = useState('')
+  const [legalDocKey, setLegalDocKey] = useState(() =>
+    getLegalDocKey(window.location.pathname)
+  )
+
+  useEffect(() => {
+    const onPopState = () => {
+      setLegalDocKey(getLegalDocKey(window.location.pathname))
+    }
+    window.addEventListener('popstate', onPopState)
+    return () => window.removeEventListener('popstate', onPopState)
+  }, [])
+
+  const navigateTo = (path) => {
+    if (window.location.pathname !== path) {
+      window.history.pushState({}, '', path)
+    }
+    setLegalDocKey(getLegalDocKey(path))
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const handleOpenEnquiry = (planName = '') => {
     setSelectedPlan(typeof planName === 'string' ? planName : '')
@@ -62,20 +89,24 @@ export default function App() {
   return (
     <div onPointerDownCapture={showTouchFeedback} className="min-h-screen bg-cream text-forest">
       <Navbar onOpenEnquiry={handleOpenEnquiry} />
-      <main>
-      <Hero onOpenEnquiry={handleOpenEnquiry} />
-      <TrustedBy />
-      <Features />
-      <HowItWorks />
-      <ChatbotSection onOpenEnquiry={handleOpenEnquiry} />
-      <BulkCampaigns />
-      <Integrations />
-      <Pricing onOpenEnquiry={handleOpenEnquiry} />
-      <Testimonials />
-      <FAQ />
-      <CTA onOpenEnquiry={handleOpenEnquiry} />
-      </main>
-      <Footer />
+      {legalDocKey ? (
+        <LegalDocumentPage docKey={legalDocKey} onNavigate={navigateTo} />
+      ) : (
+        <main>
+          <Hero onOpenEnquiry={handleOpenEnquiry} />
+          <TrustedBy />
+          <Features />
+          <HowItWorks />
+          <ChatbotSection onOpenEnquiry={handleOpenEnquiry} />
+          <BulkCampaigns />
+          <Integrations />
+          <Pricing onOpenEnquiry={handleOpenEnquiry} />
+          <Testimonials />
+          <FAQ />
+          <CTA onOpenEnquiry={handleOpenEnquiry} />
+        </main>
+      )}
+      <Footer onNavigate={navigateTo} />
       <FloatingChat />
       <EnquiryModal
         isOpen={enquiryModalOpen}

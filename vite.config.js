@@ -10,6 +10,8 @@ function panelRoutes(server) {
     const path = req.url.split('?')[0]
     if (
       path !== '/' &&
+      path !== '/terms-of-service' &&
+      path !== '/privacy-policy' &&
       !path.includes('.') &&
       req.headers.accept?.includes('text/html')
     ) {

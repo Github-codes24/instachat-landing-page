@@ -16,7 +16,12 @@ const socials = [
   { icon: Youtube, href: '#', label: 'YouTube' },
 ]
 
-export default function Footer() {
+const LEGAL_ROUTES = {
+  'Privacy Policy': '/privacy-policy',
+  'Terms of Service': '/terms-of-service',
+}
+
+export default function Footer({ onNavigate }) {
   return (
     <footer className="border-t border-line">
       {/* Newsletter Strip */}
@@ -80,16 +85,27 @@ export default function Footer() {
             <div key={i}>
               <h2 className="text-forest font-semibold text-sm mb-1.5">{category}</h2>
               <ul>
-                {links.map((link, j) => (
-                  <li key={j}>
-                    <a
-                      href="#"
-                      className="flex min-h-7 items-center text-muted text-sm transition-colors"
-                    >
-                      {link}
-                    </a>
-                  </li>
-                ))}
+                {links.map((link, j) => {
+                  const legalPath = LEGAL_ROUTES[link]
+                  return (
+                    <li key={j}>
+                      <a
+                        href={legalPath || '#'}
+                        onClick={
+                          legalPath && onNavigate
+                            ? (e) => {
+                                e.preventDefault()
+                                onNavigate(legalPath)
+                              }
+                            : undefined
+                        }
+                        className="flex min-h-7 items-center text-muted text-sm transition-colors hover:text-leaf"
+                      >
+                        {link}
+                      </a>
+                    </li>
+                  )
+                })}
               </ul>
             </div>
           ))}
